@@ -8,13 +8,13 @@
  > Authors: \<[Kenneth Ross](https://github.com/jmcda001)\>\<[Griffin Ling](https://github.com/gling3787)\>\<[Yosh Estrada](https://github.com/Blame-Lazarus)\>\<[Alberto Robles-Sierra](https://github.com/arobl080)\>
 
 # Project Description
-    A universal mod manager for any game. Just like any software package manager our Mod Manager will track mod dependencies,  version tracking, create mod playlists, and will have an explorable page for mods. 
+A universal mod manager for any game. Just like any software package manager our Mod Manager will track mod dependencies,  version tracking, create mod playlists, and will have an explorable page for mods.   
+    
+As gaming enthusiasts and software engineers; we would like to bring the gaming community together to make modding games much more accessible. We will be doing this entirely in C++.
 
-    As gaming enthusiasts and software engineers; we would like to bring the gaming community together to make modding games much more accessible. We will be doing this entirely in C++.
+We will take the perspective of a mod creator who wants to upload mods to the gaming community; with mod versions, and dependancies. 
 
-    We will take the perspective of a mod creator who wants to upload mods to the gaming community; with mod versions, and dependancies. 
-
-    We will also take the perspective of a gamer who wants to create playlists of mods for their game that will load and unload mods at will. They will also have an easier time with mod dependencies. If one mod requires another; our program can track those mods down. 
+We will also take the perspective of a gamer who wants to create playlists of mods for their game that will load and unload mods at will. They will also have an easier time with mod dependencies. If one mod requires another; our program can track those mods down. 
 
 # Features
 - Game Configuration System
