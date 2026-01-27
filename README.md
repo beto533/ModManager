@@ -3,10 +3,32 @@
  > As you complete each section you **must** remove the prompt text. Every *turnin* of this project includes points for formatting of this README so keep it clean and keep it up to date. 
  > Prompt text is any lines beginning with "\>"
  > Replace anything between \<...\> with your project specifics and remove angle brackets. For example, you need to name your project and replace the header right below this line with that title (no angle brackets). 
-# \<Project title\>
- > Your author list below should include links to all members GitHub (remove existing author).
+# \<Mod-Manager\>
  
- > Authors: \<[Jeffrey McDaniel](https://github.com/jmcda001)\>
+ > Authors: \<[Kenneth Ross](https://github.com/jmcda001)\>\<[Griffin Ling](https://github.com/gling3787)\>\<[Yosh Estrada](https://github.com/Blame-Lazarus)\>\<[Alberto Robles-Sierra](https://github.com/arobl080)\>
+
+# Project Description
+    A universal mod manager for any game. Just like any software package manager our Mod Manager will track mod dependencies,  version tracking, create mod playlists, and will have an explorable page for mods. 
+
+    As gaming enthusiasts and software engineers; we would like to bring the gaming community together to make modding games much more accessible. We will be doing this entirely in C++.
+
+    We will take the perspective of a mod creator who wants to upload mods to the gaming community; with mod versions, and dependancies. 
+
+    We will also take the perspective of a gamer who wants to create playlists of mods for their game that will load and unload mods at will. They will also have an easier time with mod dependencies. If one mod requires another; our program can track those mods down. 
+
+# Features
+- Game Configuration System
+- Mod Installation
+- Enable/Disable Mods
+- Dependency Checking
+- Version Tracking
+- Profiles/Playlists
+
+# Technology
+- Entirely written in C++
+- Mod Storage Database is an IO CSV File
+
+
 
  > You will be forming a group of **FOUR** students and working on an interesting project. The project has 4 phases, each one with specific requirements. A list of proposed project ideas that have been successful in previous quarters is listed in the project specifications document on Canvas. You can select an idea from the list and start thinking about the features you will implement. If you want to propose your own original idea, you will have to contact your instructor to discuss the project and obtain written permission before you submit your project proposal (Phase 1). The project work should be divided almost equally among team members. You can of course help each other, but it needs to be clear who will be responsible for which features. Additionally, you are expected to follow Scrum patterns, specifically the use of a Scrum (Project) board, Sprints, and Scrum meetings.
 
@@ -26,7 +48,9 @@
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
  > 
  > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
-> 
+>
+
+
 > Finally, one member from your team needs to submit the Project Group Signups form (link available on Canvas) to provide a link to your team's project repository before the deadline for this porposal phase.
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
