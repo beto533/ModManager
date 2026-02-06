@@ -23,7 +23,10 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 
 ## Technology
 - Entirely written in C++
-- Mod Storage Database is an IO CSV File
+- Input the Game information/path
+- Output Logs/Diagnostic file that displays mod installation status
+- Game configuration stored in JSON File
+- Mod Storage Database is an I/O JSON File
 
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
