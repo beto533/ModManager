@@ -28,7 +28,11 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 - Game configuration stored in JSON File
 - Mod Storage Database is an I/O JSON File
 
-<img src="Final Project Phase 2.drawio.png" alt="Alt text" width="500" height="auto">
+## Class UML Diagram
+<img src="Final Project Phase 2.drawio.png" alt="UML Diagram" width="500" height="auto">
+
+## UI Diagram
+<img src="ui_diagram.png" alt="ui diagram" width="500" height="auto">
 
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
