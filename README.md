@@ -28,6 +28,8 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 - Game configuration stored in JSON File
 - Mod Storage Database is an I/O JSON File
 
+<img src="Final Project Phase 2.drawio.png" alt="Alt text" width="500" height="auto">
+
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
