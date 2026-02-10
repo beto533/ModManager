@@ -30,9 +30,11 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 
 ## Class UML Diagram
 <img src="Final Project Phase 2.drawio.png" alt="UML Diagram" width="500" height="auto">
+The game engine class is the main class which loads up the mod loader class. The mod loader class itself does most of our features and holds our mods list. It also use FileSystem to check/create the directory path and the event bus class to register the mods. The mods class holds the mod metadata.
 
 ## UI Diagram
 <img src="ui_diagram.png" alt="ui diagram" width="500" height="auto">
+Our UI diagram is pretty straight forward with a login screen which then loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
 
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
