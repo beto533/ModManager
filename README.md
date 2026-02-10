@@ -36,6 +36,49 @@ The game engine class is the main class which loads up the mod loader class. The
 <img src="ui_diagram.png" alt="ui diagram" width="500" height="auto">
 Our UI diagram is pretty straight forward with a login screen which then loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
 
+## Screen layouts
+
+### 1) Login screen where the user or creator signs in.
+<img src="Login_screen.jpg" alt="Login Screen" width="300" height="auto">
+
+---
+
+### 2) Game selection where the user picks the game to mod
+<img src="Game_selection.jpg" alt="Game Selection Screen" width="300" height="auto">
+
+---
+
+### 3) Dashboard to access game related functions
+<img src="Dashboard.png" alt="Dashboard Screen" width="300" height="auto">
+
+---
+
+### 4) Setting function to customize the program
+<img src="Settings.jpg" alt="Settings Screen" width="300" height="auto">
+
+---
+
+### 5) Mod library with lists of mods available and installed to make changes
+<img src="Game_library.jpg" alt="Mod Library Screen" width="300" height="auto">
+
+---
+
+### 6) Installation screen to show installation progress
+<img src="Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
+
+---
+
+### 7) Logs/Diagnostics screen to show the end result of a failed installation
+<img src="Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
+
+---
+
+### 8) Logs/Diagnostics screen to show the end result of a succesful installation
+<img src="Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
+
+---
+
+
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
  
