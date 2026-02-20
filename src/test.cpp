@@ -10,8 +10,15 @@ int main() {
     text("middle") | border | flex,
     text("right")  | border,
   });
- 
+
   auto screen = Screen::Create(Dimension::Full(), Dimension::Fit(document));
   Render(screen, document);
   screen.Print();
+
+//   auto screen = ScreenInteractive::FitComponent();
+// Component button = Button({
+//   .label = "Click to quit",
+//   .on_click = screen.ExitLoopClosure(),
+// });
+// screen.Loop(button)
 }
