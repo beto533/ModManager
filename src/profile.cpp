@@ -3,15 +3,15 @@
 Profile::Profile(string name) : profileName(name) {
     jsonName = "mods_" + name + ".json"; 
 
-    ofstream file(jsonName);
-    assert(file.is_open() && "File failed to open when constructing profile.");
+    if (!(filesystem::exists(jsonName))) {
+        ofstream file(jsonName);
+        assert(file.is_open() && "File failed to open when constructing profile.");
 
-    json start;
-    start["list"] = json::array();
-
-    file << start.dump(4);
-
-    file.close();
+        json start;
+        start["list"] = json::object();
+        file << start.dump(4);
+        file.close();
+    }
 }
 
 Profile::~Profile() {
@@ -30,73 +30,75 @@ void Profile::loadMods() {
 }
 
 void Profile::addMod(Mod newMod) {
-    // TODO check for duplicates
-    fstream file(jsonName);
-    assert(file.is_open() && "File failed to open when adding mod.");
+    ifstream ifile(jsonName);
+    assert(ifile.is_open() && "Input File failed to open when adding mod.");
 
     json currentList;
-    file >> currentList;
+    ifile >> currentList;
+    ifile.close();
 
     json entry;
     entry["name"] = newMod.name;
     entry["version"] = newMod.version;
     entry["dependencies"] = {};
 
-    for (string dependency : newMod.dependencies) {
+    for (string dependency : newMod.dependencies) 
         entry["dependencies"].push_back(dependency);
-    }
 
-    currentList["list"].push_back(entry);
-
-    file.clear();
-    file.seekp(ios::beg);
-    file << currentList.dump(4);
-    file.close();
-    // modsList.push_back(newMod);
-
-    // string q = "\"";
-    // string t = "\t";
-    // string n = "\n";
-
-    // // Name 
-    // // Version
-    // // Dependencies List
-    // string jsonEntry = q + newMod.name + q + ": {" + n;
-    // jsonEntry += t + q + "Version" + q +  ": " + q + newMod.version + q + n;
-    // jsonEntry += t + q + "Dependencies" + q +  ": [" + n;
-
-    // // TODO: check for dependencies size
-    // for (string dependency : newMod.dependencies) {
-    //     jsonEntry += t + t + q + dependency + q + "," + n;
-    // }
-
-    // jsonEntry += t + "]" + n;
-
-    // jsonEntry += "}" + n;
+    currentList["list"][newMod.name] = entry;
+    
+    ofstream ofile(jsonName, ios::out | ios::trunc);
+    assert(ofile.is_open() && "Output File failed to open when adding mod."); 
 
 
+    ofile << currentList.dump(4);
+    ofile.close();
 
-    // printf("%s", jsonEntry.c_str());
+    modsList.push_back(newMod);
 }
 
 
 
 void Profile::removeMod(Mod mod) {
+    fstream ifile(jsonName);
+    assert(ifile.is_open() && "Output File failed to open when removing mod."); 
     
+    json currentList;
+    ifile >> currentList; 
+    ifile.close();
+
+    if (currentList["list"].contains(mod.name))
+        currentList["list"].erase(mod.name);
+
+
+    fstream ofile(jsonName, ios::out | ios::trunc);
+    assert(ofile.is_open() && "Output File failed to open when removing mod.");  
+    ofile << currentList.dump(4);
+    ofile.close();
+    
+    // TODO: add vector remove
 }
 
 int main() {
+    cout << "STARTING PROFILE TEST" << endl;
+
     vector<string> fake;
     fake.push_back("mod1");
     fake.push_back("mod2");
     fake.push_back("mod3");
 
-    Mod m;
-    m.dependencies = fake;
+    Mod m1;
+    m1.dependencies = fake;
+
+    Mod m2;
+    m2.name = "Minecraft";
+    m2.dependencies = fake;
 
     Profile p("ALPHA");
-    p.addMod(m);
-    p.addMod(m);
+    p.addMod(m1);
+    p.addMod(m2);
+
+    p.removeMod(m1);
     
     return 0;
 }

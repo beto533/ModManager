@@ -1,0 +1,13 @@
+{
+    "list": {
+        "Minecraft": {
+            "dependencies": [
+                "mod1",
+                "mod2",
+                "mod3"
+            ],
+            "name": "Minecraft",
+            "version": "1.00"
+        }
+    }
+}

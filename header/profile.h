@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <vector>
 #include <string>
 
@@ -33,6 +34,9 @@ class Profile {
     private:
         void loadMods();        
 
+        string readFile();
+        void updateFile();
+    
         string profileName;
         string jsonName;
 
