@@ -29,52 +29,52 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 - Mod Storage Database is an I/O JSON File
 
 ## Class UML Diagram
-<img src="Final Project Phase 2.drawio.png" alt="UML Diagram" width="500" height="auto">
+<img src="images/Final Project Phase 2.drawio.png" alt="UML Diagram" width="500" height="auto">
 The game engine class is the main class which loads up the mod loader class. The mod loader class itself does most of our features and holds our mods list. It also use FileSystem to check/create the directory path and the event bus class to register the mods. The mods class holds the mod metadata.
 
 ## UI Diagram
-<img src="ui_diagram.png" alt="ui diagram" width="500" height="auto">
+<img src="images/ui_diagram.png" alt="ui diagram" width="500" height="auto">
 Our UI diagram is pretty straight forward with a login screen which then loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
 
 ## Screen layouts
 
 ### 1) Login screen where the user or creator signs in.
-<img src="Login_screen.jpg" alt="Login Screen" width="300" height="auto">
+<img src="images/Login_screen.jpg" alt="Login Screen" width="300" height="auto">
 
 ---
 
 ### 2) Game selection where the user picks the game to mod
-<img src="Game_selection.jpg" alt="Game Selection Screen" width="300" height="auto">
+<img src="images/Game_selection.jpg" alt="Game Selection Screen" width="300" height="auto">
 
 ---
 
 ### 3) Dashboard to access game related functions
-<img src="Dashboard.png" alt="Dashboard Screen" width="300" height="auto">
+<img src="images/Dashboard.png" alt="Dashboard Screen" width="300" height="auto">
 
 ---
 
 ### 4) Setting function to customize the program
-<img src="Settings.jpg" alt="Settings Screen" width="300" height="auto">
+<img src="images/Settings.jpg" alt="Settings Screen" width="300" height="auto">
 
 ---
 
 ### 5) Mod library with lists of mods available and installed to make changes
-<img src="Game_library.jpg" alt="Mod Library Screen" width="300" height="auto">
+<img src="images/Game_library.jpg" alt="Mod Library Screen" width="300" height="auto">
 
 ---
 
 ### 6) Installation screen to show installation progress
-<img src="Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
+<img src="images/Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
 
 ---
 
 ### 7) Logs/Diagnostics screen to show the end result of a failed installation
-<img src="Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
+<img src="images/Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
 
 ---
 
 ### 8) Logs/Diagnostics screen to show the end result of a succesful installation
-<img src="Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
+<img src="images/Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
 
 ---
 
