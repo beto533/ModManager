@@ -1,3 +1,6 @@
 [submodule "external/ftxui"]
 	path = external/ftxui
 	url = https://github.com/ArthurSonzogni/FTXUI
+[submodule "json"]
+	path = json
+	url = https://github.com/nlohmann/json.git
