@@ -13,27 +13,26 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 # Terminal UI Cmake
 add_subdirectory(external/ftxui)
 add_subdirectory(external/json) 
-add_executable(test src/test.cpp)
+# add_executable(test src/test.cpp)
 
+
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+
+# Executables
+
+# PROFILE 
 add_executable(profile src/profile.cpp)
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
 )
 
-target_link_libraries(test
-PRIVATE ftxui::screen
-PRIVATE ftxui::dom
-PRIVATE ftxui::component
+target_include_directories(profile
+  PRIVATE include
 )
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-set(JSON_BuildTests OFF CACHE INTERNAL "")
-
-# Terminal UI && JSON 
-add_subdirectory(external/ftxui)
-add_subdirectory(external/json) 
-
-# Executables
+# GAME STROAGE
 add_executable(test 
   src/test.cpp
   src/GameStorage.cpp

@@ -1,4 +1,4 @@
-#include "../header/profile.h"
+#include "profile.h"
 
 Profile::Profile(string name) : profileName(name) {
     jsonName = "mods_" + name + ".json"; 
@@ -73,10 +73,15 @@ void Profile::removeMod(Mod mod) {
 
     fstream ofile(jsonName, ios::out | ios::trunc);
     assert(ofile.is_open() && "Output File failed to open when removing mod.");  
+    
     ofile << currentList.dump(4);
     ofile.close();
     
-    // TODO: add vector remove
+    for (int i = 0; i < modsList.size(); i++ ) {
+        if (mod.name == modsList.at(i).name) {
+            modsList.erase(modsList.begin() + i);
+        }
+    }
 }
 
 int main() {
@@ -98,7 +103,11 @@ int main() {
     p.addMod(m1);
     p.addMod(m2);
 
-    p.removeMod(m1);
+    int v;
+    cin >> v; 
+
+
+    p.removeMod(m2);
     
     return 0;
 }
