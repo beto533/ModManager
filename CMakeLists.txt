@@ -15,6 +15,7 @@ add_subdirectory(external/json)
 add_executable(profile src/profile.cpp)
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
+  PRIVATE stdc++fs
 )
 
 target_include_directories(profile
