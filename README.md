@@ -23,32 +23,62 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 
 ## Technology
 - Entirely written in C++
-- Mod Storage Database is an IO CSV File
+- Input the Game information/path
+- Output Logs/Diagnostic file that displays mod installation status
+- Game configuration stored in JSON File
+- Mod Storage Database is an I/O JSON File
 
- > ## Phase II
- > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
- > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
- > * Complete your first *sprint planning* meeting to plan out the next 7 days of work.``
- >   * Break down the "Epics" into smaller actionable user stories. Convert them into issues and assign them to team members. Place these in the `Sprint Backlog` column.
- >   * These cards should represent roughly 7 days worth of development time for your team. Then, once the sprint is over you should be repeating these steps to plan a new sprint, taking you until your second scrum meeting with the reader in phase III.
- > * Each team member needs to submit the Peer Evaluation Form on Canvas for this phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for phase  II, and a description of their contributions. Remember that each team member should submit the form individually.
- > * Schedule two check-ins using Calendly. Both time slots should be during your lab on week 6. Your entire team must be present for both check-ins.
- >   * The first check-in needs to be scheduled with your lab TA. During that meeting, you will discuss your project design/class diagram from phase II.
- >   * The second check-in should be scheduled with a reader. During that meeting you will discuss:
- >     * The tasks you are planning for the first sprint
- >     * How work will be divided between the team members
-## User Interface Specification
- > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
+## Class UML Diagram
+<img src="images/Final Project Phase 2.drawio.png" alt="UML Diagram" width="500" height="auto">
+The game engine class is the main class which loads up the mod loader class. The mod loader class itself does most of our features and holds our mods list. It also use FileSystem to check/create the directory path and the event bus class to register the mods. The mods class holds the mod metadata.
 
-### Navigation Diagram
-> Draw a diagram illustrating how the user can navigate from one screen to another. Here is an [example](https://creately.com/diagram/example/ikfqudv82/user-navigation-diagram-classic?r=v). Nodes represent the different screens in your program and arrows represent the way to navigate from one screen to another. It can be useful to label each symbol that represents a screen so that you can reference the screens in the next section or the rest of the document if necessary. Give a brief description of what the diagram represents.
+## UI Diagram
+<img src="images/ui_diagram.png" alt="ui diagram" width="500" height="auto">
+Our UI diagram is pretty straight forward with a login screen which then loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
 
-### Screen Layouts
-> Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
+## Screen layouts
 
-## Class Diagram
- > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
- 
+### 1) Login screen where the user or creator signs in.
+<img src="images/Login_screen.jpg" alt="Login Screen" width="300" height="auto">
+
+---
+
+### 2) Game selection where the user picks the game to mod
+<img src="images/Game_selection.jpg" alt="Game Selection Screen" width="300" height="auto">
+
+---
+
+### 3) Dashboard to access game related functions
+<img src="images/Dashboard.png" alt="Dashboard Screen" width="300" height="auto">
+
+---
+
+### 4) Setting function to customize the program
+<img src="images/Settings.jpg" alt="Settings Screen" width="300" height="auto">
+
+---
+
+### 5) Mod library with lists of mods available and installed to make changes
+<img src="images/Game_library.jpg" alt="Mod Library Screen" width="300" height="auto">
+
+---
+
+### 6) Installation screen to show installation progress
+<img src="images/Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
+
+---
+
+### 7) Logs/Diagnostics screen to show the end result of a failed installation
+<img src="images/Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
+
+---
+
+### 8) Logs/Diagnostics screen to show the end result of a succesful installation
+<img src="images/Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
+
+---
+
+
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
  
