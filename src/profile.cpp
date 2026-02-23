@@ -1,7 +1,7 @@
 #include "profile.h"
 
 Profile::Profile(string name) : profileName(name) {
-    jsonName = "mods_" + name + ".json"; 
+    jsonName = "data/mods_" + name + ".json"; 
 
     if (!(filesystem::exists(jsonName))) {
         ofstream file(jsonName);
