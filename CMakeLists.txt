@@ -11,19 +11,18 @@ add_subdirectory(external/ftxui)
 add_subdirectory(external/json) 
 
 # Executables
-add_executable(test 
-  src/test.cpp
-  src/GameStorage.cpp
+add_executable(mod
+  src/ModStorage.cpp
 )
 #add_executable(profile src/profile.cpp)
 
-target_include_directories(test
+target_include_directories(mod
   PRIVATE include
 )
 
 #target_link_libraries(profile
 #  PRIVATE nlohmann_json::nlohmann_json
-target_link_libraries(test
+target_link_libraries(mod
 PRIVATE ftxui::screen
 PRIVATE ftxui::dom
 PRIVATE ftxui::component
