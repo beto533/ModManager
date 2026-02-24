@@ -19,14 +19,17 @@ add_subdirectory(external/json)
 # GAMES
 add_executable(register_game
   src/register_game.cpp
-  src/GameStorage.cpp
+  src/GameManager.cpp
 )
 target_link_libraries(register_game
   PRIVATE nlohmann_json::nlohmann_json
 )
 # MODS
 add_executable(mod
-  src/ModStorage.cpp
+  src/ModManager.cpp
+)
+target_link_libraries(mod
+  PRIVATE nlohmann_json::nlohmann_json
 )
   
 # PROFILE 
@@ -45,13 +48,6 @@ target_include_directories(mod
   PRIVATE include
 )
 
-target_include_directories(test
+target_include_directories(register_game
   PRIVATE include
-)
-
-target_link_libraries(test
-PRIVATE ftxui::screen
-PRIVATE ftxui::dom
-PRIVATE ftxui::component
-PRIVATE nlohmann_json::nlohmann_json
 )

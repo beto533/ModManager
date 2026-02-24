@@ -1,13 +1,13 @@
-#include "GameStorage.h"
+#include "GameManager.h"
 #include <iostream>
 
 int main() {
-    GameStorage storage("data/games.json");
+    GameManager storage("data/games.json");
 
     try {
         //registering new random games
-        storage.registerGames({"Skyrim", "1.0.0"});
-        storage.registerGames({"Minecraft", "1.20.1"});
+        storage.registerGame({"Skyrim", "1.0.0"});
+        storage.registerGame({"Minecraft", "1.20.1"});
     } catch (const std::exception& e) {
         std::cout << "Note: " << e.what() << std::endl;
     }
