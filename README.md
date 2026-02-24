@@ -29,7 +29,7 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 - Mod Storage Database is an I/O JSON File
 
 ## Class UML Diagram
-<img src="images/Final Project Phase 2.drawio.png" alt="UML Diagram" width="500" height="auto">
+<img src="images/classdiagram.png" alt="UML Diagram" width="500" height="auto">
 The game engine class is the main class which loads up the mod loader class. The mod loader class itself does most of our features and holds our mods list. It also use FileSystem to check/create the directory path and the event bus class to register the mods. The mods class holds the mod metadata.
 
 ## UI Diagram
