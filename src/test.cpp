@@ -1,24 +1,24 @@
-#include "GameStorage.h"
+#include "ModStorage.h"
 #include <iostream>
 
 int main() {
-    GameStorage storage("../data/games.json");
+    ModStorage storage("../data/mods.json");
 
     try {
-        //registering new random games
-        storage.registerGames({"Skyrim", "1.0.0"});
-        storage.registerGames({"Minecraft", "1.20.1"});
+        //registering new random mods
+        storage.registerMod({"game1","Game 1", "1.0.0", "Developer 1"});
+        storage.registerMod({"game2","Game 2", "1.1.0", "Developer 2"});
     } catch (const std::exception& e) {
         std::cout << "Note: " << e.what() << std::endl;
     }
 
-    //load games
-    auto games = storage.loadGames();
+    //load mods
+    auto mods = storage.loadMods();
 
-    //print games
-    std::cout << "Registered games:" << std::endl;
-    for (const auto& game : games) {
-        std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
+    //print mods
+    std::cout << "Registered mods:" << std::endl;
+    for (const auto& mod : mods) {
+        std::cout << "- " << mod.name << " (v" << mod.version << ")" << std::endl;
     }
 
     return 0;
