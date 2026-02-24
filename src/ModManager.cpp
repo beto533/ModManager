@@ -6,9 +6,9 @@
 using std::ifstream;
 using std::ofstream;
 
-ModStorage::ModStorage(const string& filename) : filename_(filename) {}
+ModManager::ModManager(const string& filename) : filename_(filename) {}
 
-vector<Mod> ModStorage::loadMods() const {
+vector<Mod> ModManager::loadMods() const {
     ifstream file(filename_);
 
     if (!file.is_open()) {
@@ -21,7 +21,7 @@ vector<Mod> ModStorage::loadMods() const {
     return j.get<vector<Mod>>();
 }
 
-void ModStorage::saveMods(const vector<Mod>& mods) const {
+void ModManager::saveMods(const vector<Mod>& mods) const {
     ofstream file(filename_);
 
     if (!file.is_open()) {
@@ -32,7 +32,7 @@ void ModStorage::saveMods(const vector<Mod>& mods) const {
     file << j.dump(4);
 }
 
-void ModStorage::registerMod(const Mod& mod) const {
+void ModManager::registerMod(const Mod& mod) const {
     auto mods = loadMods();
 
     for (const auto& m : mods) {
@@ -46,7 +46,7 @@ void ModStorage::registerMod(const Mod& mod) const {
 }
 
 int main() {
-    ModStorage storage("data/mods.json");
+    ModManager storage("data/mods.json");
 
     try {
         //registering new random mods
