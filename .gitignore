@@ -1,2 +1,14 @@
-data/
+CMakeFiles
+cmake_install.cmake
+CMakeCache.txt
+*.json
+CPackConfig.cmake
+CPackSourceConfig.cmake
+Makefile
+
+_deps/
 build/
+
+./.vscode
+data
+test
