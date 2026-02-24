@@ -23,7 +23,7 @@ target_link_libraries(register_game
 )
 # MODS
 add_executable(mod
-  src/ModStorage.cpp
+  src/ModManager.cpp
 )
   
 # PROFILE 
