@@ -36,6 +36,10 @@ target_include_directories(mod
   PRIVATE include
 )
 
+target_include_directories(test
+  PRIVATE include
+)
+
 #target_link_libraries(profile
 #  PRIVATE nlohmann_json::nlohmann_json
 target_link_libraries(mod
