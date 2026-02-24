@@ -11,6 +11,10 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 add_subdirectory(external/ftxui)
 add_subdirectory(external/json) 
 
+# Executables
+add_executable(mod
+  src/ModStorage.cpp
+  
 # PROFILE 
 add_executable(profile src/profile.cpp)
 target_link_libraries(profile
@@ -28,10 +32,13 @@ add_executable(test
   src/GameStorage.cpp
 )
 
-target_include_directories(test
+target_include_directories(mod
   PRIVATE include
 )
 
+#target_link_libraries(profile
+#  PRIVATE nlohmann_json::nlohmann_json
+target_link_libraries(mod
 target_link_libraries(test
 PRIVATE ftxui::screen
 PRIVATE ftxui::dom
