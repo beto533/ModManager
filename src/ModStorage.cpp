@@ -46,7 +46,7 @@ void ModStorage::registerMod(const Mod& mod) const {
 }
 
 int main() {
-    ModStorage storage("../data/mods.json");
+    ModStorage storage("data/mods.json");
 
     try {
         //registering new random mods
