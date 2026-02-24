@@ -1,6 +1,60 @@
-#include "profile.h"
+#include "ProfileManager.h"
 
-Profile::Profile(string name) : profileName(name) {
+ProfileManager::ProfileManager() {}
+
+ProfileManager::~ProfileManager() {
+
+}
+
+void ProfileManager::createProfile(string name, Game game) {
+    Profile *newProfile = new Profile(name, game);
+    profileList.push_back(newProfile);
+    currentProfile = newProfile;
+}
+
+vector<Profile*> ProfileManager::listProfiles() {
+    return profileList;
+}
+
+void ProfileManager::switchProfile(Profile *other) {
+   assert(other != nullptr && "Tried to switch to Nullptr when trying to change profile");
+   currentProfile = other; 
+}
+
+void ProfileManager::deleteProfile() {
+    if (currentProfile == nullptr) 
+        return; 
+
+    for (int i = 0; i < profileList.size(); i++) {
+        if (profileList.at(i)->getName() == currentProfile->getName()) {
+            profileList.erase(profileList.begin() + i);
+        }
+    }
+
+    delete currentProfile; 
+    currentProfile = nullptr;
+}
+
+
+void ProfileManager::addMod(Mod mod) {
+   assert(currentProfile != nullptr && "Tried to add Mod to Nullptr");
+   currentProfile->addMod(mod);
+}
+
+void ProfileManager::removeMod(Mod mod) {
+   assert(currentProfile != nullptr && "Tried to remove Mod to Nullptr");
+   currentProfile->removeMod(mod);
+}
+
+
+/*
+    PROFILE 
+*/
+
+
+
+
+Profile::Profile(string name, Game game) : profileName(name) {
     jsonName = "data/mods_" + name + ".json"; 
 
     if (!(filesystem::exists(jsonName))) {
@@ -9,6 +63,7 @@ Profile::Profile(string name) : profileName(name) {
 
         json start;
         start["list"] = json::object();
+        start["game"] = game.name;
         file << start.dump(4);
         file.close();
     }
@@ -34,8 +89,8 @@ Profile::Profile(const Profile& other) {
     // }
 }
 
-void Profile::loadMods() {
-
+string Profile::getName() {
+    return profileName;
 }
 
 void Profile::addMod(Mod newMod) {
@@ -94,56 +149,90 @@ void Profile::removeMod(Mod mod) {
 }
 
 int main() {
-    cout << "STARTING PROFILE TEST (Enter anything to move forward; until program exits)" << endl;
+    int p;
 
-    Profile* currentProfile;
+    Game Minecraft;
+    Minecraft.name = "Minecraft";
+    Minecraft.version = "1.00";
 
-    vector<string> fake;
-    fake.push_back("speed boost");
-    fake.push_back("jump boost");
-    fake.push_back("fire outfits");
+    ProfileManager PM;
+
+    PM.createProfile("Minecraft Cool Mods", Minecraft);
+    PM.createProfile("Minecraft Cooler Mods", Minecraft); 
+    PM.createProfile("Minecraft Bestest Mods", Minecraft); 
+    
+    vector<Profile*> list = PM.listProfiles(); 
+    for (Profile* profile : list) {
+        cout << ": " << profile->getName() << endl;
+    } 
+
+    PM.switchProfile(list.at(0));
+    PM.deleteProfile();
+    
+    vector<Profile*> list2 = PM.listProfiles(); 
+    for (Profile* profile : list2) {
+        cout << ":: " << profile->getName() << endl;
+    } 
 
     Mod m1;
     m1.name = "Fire and Movement";
-    m1.dependencies = fake;
-
-    Mod m2;
-    m2.name = "Texture Pack";
-
-    Profile *p1 = new Profile("ALPHA");
-    p1->addMod(m1);
-    p1->addMod(m2);
-
-    
-    cout << "REMOVE MOD TEST FROM CURRENT PROFILE" << endl;
-    int v;
-    cin >> v;
 
 
-    currentProfile = p1;
-    currentProfile->removeMod(m2);
 
-    cout << "SWITCH PROFILE (ALPHA -> BRAVO)" << endl;
-    cin >> v;
-
-    Profile *p2 = new Profile("BRAVO");
-
-    Mod m3;
-    m3.name = "Dog retexture";
-    p2->addMod(m3);
-
-    currentProfile = p2;
-    currentProfile->addMod(m1);
-
-    cout << "COPY PROFILE (ALPHA -> CHARLIE)" << endl;
-    cin >> v;
-    Profile p3 = new Profile(p1);
-
-
-    cout << "DELETE CURRENT (BRAVO)" << endl;
-    cin >> v; 
-    
-    delete currentProfile;
-    
     return 0;
 }
+
+// int main() {
+//     cout << "STARTING PROFILE TEST (Enter anything to move forward; until program exits)" << endl;
+
+//     Profile* currentProfile;
+
+//     vector<string> fake;
+//     fake.push_back("speed boost");
+//     fake.push_back("jump boost");
+//     fake.push_back("fire outfits");
+
+//     Mod m1;
+//     m1.name = "Fire and Movement";
+//     m1.dependencies = fake;
+
+//     Mod m2;
+//     m2.name = "Texture Pack";
+
+//     Profile *p1 = new Profile("ALPHA");
+//     p1->addMod(m1);
+//     p1->addMod(m2);
+
+    
+//     cout << "REMOVE MOD TEST FROM CURRENT PROFILE" << endl;
+//     int v;
+//     cin >> v;
+
+
+//     currentProfile = p1;
+//     currentProfile->removeMod(m2);
+
+//     cout << "SWITCH PROFILE (ALPHA -> BRAVO)" << endl;
+//     cin >> v;
+
+//     Profile *p2 = new Profile("BRAVO");
+
+//     Mod m3;
+//     m3.name = "Dog retexture";
+//     p2->addMod(m3);
+
+//     currentProfile = p2;
+//     currentProfile->addMod(m1);
+
+//     cout << "COPY PROFILE (ALPHA -> CHARLIE)" << endl;
+//     cin >> v;
+//     Profile p3 = new Profile(p1);
+
+
+//     cout << "DELETE CURRENT (BRAVO)" << endl;
+//     cin >> v; 
+    
+//     delete currentProfile;
+    
+//     return 0;
+// }
