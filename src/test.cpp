@@ -2,7 +2,7 @@
 #include <iostream>
 
 int main() {
-    GameStorage storage("../data/games.json");
+    GameStorage storage("data/games.json");
 
     try {
         //registering new random games

@@ -15,14 +15,23 @@ Profile::Profile(string name) : profileName(name) {
 }
 
 Profile::~Profile() {
-    // delete vector of mods
-    // delete json
-    // delete file;
+    filesystem::remove(jsonName);
 }
 
 Profile::Profile(const Profile& other) {
     // new name
-    // new json
+    // jsonName = "data/mods_" + other. + "_copy.json"; 
+
+    // // new json
+    // if (!(filesystem::exists(jsonName))) {
+    //     ofstream file(jsonName);
+    //     assert(file.is_open() && "File failed to open when constructing profile.");
+
+    //     json start;
+    //     start["list"] = json::object();
+    //     file << start.dump(4);
+    //     file.close();
+    // }
 }
 
 void Profile::loadMods() {
@@ -85,29 +94,56 @@ void Profile::removeMod(Mod mod) {
 }
 
 int main() {
-    cout << "STARTING PROFILE TEST" << endl;
+    cout << "STARTING PROFILE TEST (Enter anything to move forward; until program exits)" << endl;
+
+    Profile* currentProfile;
 
     vector<string> fake;
-    fake.push_back("mod1");
-    fake.push_back("mod2");
-    fake.push_back("mod3");
+    fake.push_back("speed boost");
+    fake.push_back("jump boost");
+    fake.push_back("fire outfits");
 
     Mod m1;
+    m1.name = "Fire and Movement";
     m1.dependencies = fake;
 
     Mod m2;
-    m2.name = "Minecraft";
-    m2.dependencies = fake;
+    m2.name = "Texture Pack";
 
-    Profile p("ALPHA");
-    p.addMod(m1);
-    p.addMod(m2);
+    Profile *p1 = new Profile("ALPHA");
+    p1->addMod(m1);
+    p1->addMod(m2);
 
+    
+    cout << "REMOVE MOD TEST FROM CURRENT PROFILE" << endl;
     int v;
+    cin >> v;
+
+
+    currentProfile = p1;
+    currentProfile->removeMod(m2);
+
+    cout << "SWITCH PROFILE (ALPHA -> BRAVO)" << endl;
+    cin >> v;
+
+    Profile *p2 = new Profile("BRAVO");
+
+    Mod m3;
+    m3.name = "Dog retexture";
+    p2->addMod(m3);
+
+    currentProfile = p2;
+    currentProfile->addMod(m1);
+
+    cout << "COPY PROFILE (ALPHA -> CHARLIE)" << endl;
+    cin >> v;
+    Profile p3 = new Profile(p1);
+
+
+    cout << "DELETE CURRENT (BRAVO)" << endl;
     cin >> v; 
-
-
-    p.removeMod(m2);
+    
+    delete currentProfile;
     
     return 0;
 }
