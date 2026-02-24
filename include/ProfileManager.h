@@ -9,12 +9,12 @@
 
 #include <nlohmann/json.hpp>
 
-#include <Profile.h>
 #include <Game.h>
 
 using json = nlohmann::json;
 using namespace std;
 
+#include <Profile.h>
 
 
 class ProfileManager {

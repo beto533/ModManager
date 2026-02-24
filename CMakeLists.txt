@@ -32,6 +32,9 @@ target_link_libraries(register_game
 add_executable(mod
   src/ModManager.cpp
 )
+target_link_libraries(mod
+  PRIVATE nlohmann_json::nlohmann_json
+)
   
 # PROFILE 
 add_executable(profile src/ProfileManager.cpp)

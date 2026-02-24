@@ -167,3 +167,7 @@ bool ModManager::deleteById(const std::string& modId) {
     writeAllMods(modsJsonPath, mods);
     return true;
 }
+
+int main() {
+    return 0;
+}

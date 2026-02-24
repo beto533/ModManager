@@ -1,7 +1,7 @@
 #ifndef PROFILE
 #define PROFILE
 
-#include <ProfileManager.h>
+#include "ProfileManager.h"
 
 struct Mod {
     string name = "MOD_NAME";
