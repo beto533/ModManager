@@ -1,9 +1,10 @@
 #include "ProfileManager.h"
+#include "Profile.h"
 
 ProfileManager::ProfileManager() {}
 
 ProfileManager::~ProfileManager() {
-
+    // TODO:
 }
 
 void ProfileManager::createProfile(string name, Game game) {

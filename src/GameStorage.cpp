@@ -43,4 +43,3 @@ void GameStorage::registerGames(const Game& game) const {
     games.push_back(game);
     saveGames(games);
 }
-
