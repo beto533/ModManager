@@ -1,13 +1,13 @@
-#ifndef MODSTORAGE_H
-#define MODSTORAGE_H
+#ifndef MODMANAGER_H
+#define MODMANAGER_H
 
 #include <vector>
 #include <string>
 #include "Mod.h"
 
-class ModStorage {
+class ModManager {
 	public:
-		explicit ModStorage(const string& filename);
+		explicit ModManager(const string& filename);
 
 		vector<Mod> loadMods() const;
 		void saveMods(const vector<Mod>& mods) const;

@@ -1,7 +1,7 @@
 #ifndef DEPENDENCYCHECKER_H
 #define DEPENDENCYCHECKER_H
 
-#include "mod.h"
+#include "Mod.h"
 
 class DependencyChecker {
     public:
