@@ -3,13 +3,20 @@ project(ModManager VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+# add_executable(MyProjectExecutable src/test.cpp) #
+
+# Optional: specify C++ standard
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+
+# Terminal UI Cmake
+add_subdirectory(external/ftxui)
+add_subdirectory(external/json) 
+
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
-# Terminal UI & JSON
-add_subdirectory(external/ftxui)
-add_subdirectory(external/json)
 
 # Executables
 
@@ -27,10 +34,9 @@ add_executable(mod
 )
   
 # PROFILE 
-add_executable(profile src/profile.cpp)
+add_executable(profile src/ProfileManager.cpp)
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
-  PRIVATE stdc++fs
 )
 
 target_include_directories(profile
@@ -46,8 +52,6 @@ target_include_directories(register_game
 )
 
 
-#target_link_libraries(profile
-#  PRIVATE nlohmann_json::nlohmann_json
 target_link_libraries(mod
   PRIVATE ftxui::screen
   PRIVATE ftxui::dom
