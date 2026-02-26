@@ -70,8 +70,8 @@ add_executable(menu
   src/Menu.cpp
   # src/ModManager.cpp
 
-  # src/ProfileManager
-  # src/GameStorage.cpp
+  src/ProfileManager
+  src/GameStorage.cpp
 )
 target_link_libraries(menu
   PRIVATE ftxui::screen
