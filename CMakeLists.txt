@@ -37,7 +37,10 @@ target_link_libraries(mod
 )
   
 # PROFILE 
-add_executable(profile src/ProfileManager.cpp)
+add_executable(profile 
+  src/ProfileTest.cpp
+  src/ProfileManager.cpp
+)
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
 )
@@ -60,4 +63,22 @@ target_link_libraries(mod
   PRIVATE ftxui::dom
   PRIVATE ftxui::component
   PRIVATE nlohmann_json::nlohmann_json
+)
+
+# Menu
+add_executable(menu 
+  src/Menu.cpp
+  # src/ModManager.cpp
+
+  # src/ProfileManager
+  # src/GameStorage.cpp
+)
+target_link_libraries(menu
+  PRIVATE ftxui::screen
+  PRIVATE ftxui::dom
+  PRIVATE ftxui::component
+  PRIVATE nlohmann_json::nlohmann_json
+)
+target_include_directories(menu
+  PRIVATE include
 )
