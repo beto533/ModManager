@@ -3,13 +3,8 @@ project(ModManager VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-# add_executable(MyProjectExecutable src/test.cpp) #
 
-# Optional: specify C++ standard
-set(JSON_BuildTests OFF CACHE INTERNAL "")
-
-# Terminal UI Cmake
+# Terminal UI && JSON
 add_subdirectory(external/ftxui)
 add_subdirectory(external/json) 
 
@@ -41,6 +36,11 @@ add_executable(profile src/ProfileManager.cpp)
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
 )
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(profile PRIVATE stdc++fs)
+endif()
+
 
 target_include_directories(profile
   PRIVATE include
