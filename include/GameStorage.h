@@ -9,18 +9,19 @@ class GameStorage {
 	public:
 		explicit GameStorage(const string& filename);
 
-		vector<Game> loadGames() const; //load all saved games
-		void saveGames(const vector<Game>& games) const; //save all games
-		void registerGame(const Game& game) const; //add a game
+		void load(); //load JSON file to our vector that contains games
+		void save() const; //save our games vector to the JSON file
+
+		void registerGame(const Game& game); //add a game to games vector
+		vector<Game> getGames() const; //return vector with games
 
 		// void removeGame(const string& GameName) const; // remove a game
 		// vector<Game> findGameByName(const string& name) const; //find game
 		// bool gameExists(const string& name) const;
 
-
-
 	private:
 		string filename_;
+		vector<Game> games_;
 };
 
 #endif

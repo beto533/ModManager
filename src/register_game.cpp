@@ -12,12 +12,9 @@ int main() {
         std::cout << "Note: " << e.what() << std::endl;
     }
 
-    //load games
-    auto games = storage.loadGames();
-
     //print games
     std::cout << "Registered games:" << std::endl;
-    for (const auto& game : games) {
+    for (const auto& game : storage.getGames()) {
         std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
     }
 
