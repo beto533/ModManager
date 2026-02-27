@@ -33,8 +33,8 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 The game engine class is the main class which loads up the mod loader class. The mod loader class itself does most of our features and holds our mods list. It also use FileSystem to check/create the directory path and the event bus class to register the mods. The mods class holds the mod metadata.
 
 ## UI Diagram
-<img src="images/ui_diagram.png" alt="ui diagram" width="500" height="auto">
-Our UI diagram is pretty straight forward with a login screen which then loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
+<img src="images/Flowchart.drawio.png" alt="ui diagram" width="500" height="auto">
+Our UI diagram is pretty straight forward it loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
 
 ## Screen layouts
 
@@ -55,17 +55,22 @@ Our UI diagram is pretty straight forward with a login screen which then loads u
 
 ---
 
-### 4) Installation screen to show installation progress
+### 4) External Mod Workshop where mods are available
+<img src="images/modworkshop.png" alt="Mod Library Screen" width="300" height="auto">
+
+---
+
+### 5) Installation screen to show installation progress
 <img src="images/Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
 
 ---
 
-### 5) Logs/Diagnostics screen to show the end result of a failed installation
+### 6) Logs/Diagnostics screen to show the end result of a failed installation
 <img src="images/Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
 
 ---
 
-### 6) Logs/Diagnostics screen to show the end result of a succesful installation
+### 7) Logs/Diagnostics screen to show the end result of a succesful installation
 <img src="images/Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
 
 ---
