@@ -12,15 +12,18 @@ add_subdirectory(external/json)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
+set(RUNTIME_DATA_DIR "${CMAKE_BINARY_DIR}/data")
+file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
+
 
 # Executables
 
 # GAMES
-add_executable(register_game
-  src/register_game.cpp
+add_executable(game
   src/GameStorage.cpp
 )
-target_link_libraries(register_game
+target_compile_definitions(game PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}")
+target_link_libraries(game
   PRIVATE nlohmann_json::nlohmann_json
 )
 # MODS
@@ -50,7 +53,7 @@ target_include_directories(mod
   PRIVATE include
 )
 
-target_include_directories(register_game
+target_include_directories(game
   PRIVATE include
 )
 
