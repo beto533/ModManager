@@ -57,15 +57,25 @@ int main()
     int g = menu_selected_global;
     string value = menu_entries[g][menu_selected[g]];
     return window(text("Content"),  //
-                  vbox({
-                      text("Current Game: " +
-                            (GamesList.loadGames().at(menu_selected[0]).name)),
-                        //   text("menu_selected[1]     = " +
-                        //        to_string(menu_selected[1])),
-                        //   text("menu_selected[2]     = " +
-                        //        to_string(menu_selected[2])),
-                        //   text("Value                = " + value),
-                    })) |
+                hbox({
+                    vbox({
+                          text("Current Game: " +
+                              (GamesList.loadGames().at(menu_selected[0]).name)),
+                          text("Profile:      Profile_One"),
+  
+                          //   text("menu_selected[2]     = " +
+                          //        to_string(menu_selected[2])),
+                    }),
+                    vbox({
+                          text(" Current Game: " +
+                              (GamesList.loadGames().at(menu_selected[0]).name)),
+                          text(" Profile:      Profile_One"),
+  
+                          //   text("menu_selected[2]     = " +
+                          //        to_string(menu_selected[2])),
+                    })
+                }
+            )) |
             flex; });
 
     auto global = Container::Horizontal({
