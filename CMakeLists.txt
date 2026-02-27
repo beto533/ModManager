@@ -4,7 +4,6 @@ project(ModManager VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-# add_executable(MyProjectExecutable src/test.cpp) #
 
 # Optional: specify C++ standard
 set(JSON_BuildTests OFF CACHE INTERNAL "")
@@ -48,6 +47,10 @@ target_link_libraries(profile
 target_include_directories(profile
   PRIVATE include
 )
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(profile stdc++fs)
+endif()
 
 target_include_directories(mod
   PRIVATE include
@@ -70,7 +73,7 @@ add_executable(menu
   src/Menu.cpp
   # src/ModManager.cpp
 
-  src/ProfileManager
+  src/ProfileManager.cpp
   src/GameStorage.cpp
 )
 target_link_libraries(menu
