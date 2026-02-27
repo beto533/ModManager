@@ -2,18 +2,19 @@
 #define MOD_H
 
 #include <string>
-#include <vector>
 #include <nlohmann/json.hpp>
 
-using std::string;
-using std::vector;
 using json = nlohmann::json;
 
 struct Mod {
-    string name;
-    string game;
-    string version;
-    vector<string> dependencies;
+    std::string id;
+    std::string name;
+    std::string version;
+    std::string author;
+
+    bool isValid() const {
+        return !id.empty() && !name.empty() && !version.empty() && !author.empty();
+    }
 };
 
 inline void to_json(json& j, const Mod& m) {

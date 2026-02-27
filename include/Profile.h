@@ -1,17 +1,7 @@
-#ifndef PROFILE 
-#define PROFILE 
+#ifndef PROFILE
+#define PROFILE
 
-#include <iostream>
-#include <fstream>
-#include <filesystem>
-#include <vector>
-#include <string>
-
-#include <nlohmann/json.hpp>
-
-using json = nlohmann::json;
-using namespace std;
-
+#include "ProfileManager.h"
 
 struct Mod {
     string name = "MOD_NAME";
@@ -19,29 +9,25 @@ struct Mod {
     vector<string> dependencies;
 };
 
-
-
 class Profile {
     
     public:
-        Profile(string name);
+        Profile(string name, Game game);
         ~Profile();
         Profile(const Profile& other);
         Profile& operator=(const Profile& other) = delete;
 
         void addMod(Mod newMod); 
         void removeMod(Mod mod);
-    private:
-        void loadMods();        
 
-        string readFile();
-        void updateFile();
-    
+        string getName();
+    private:
         string profileName;
         string jsonName;
 
         vector<Mod> modsList;
         
 };
+
 
 #endif
