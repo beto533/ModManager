@@ -38,42 +38,39 @@ Our UI diagram is pretty straight forward with a login screen which then loads u
 
 ## Screen layouts
 
-### 1) Login screen where the user or creator signs in.
-<img src="images/Login_screen.jpg" alt="Login Screen" width="300" height="auto">
-
 ---
 
-### 2) Game selection where the user picks the game to mod
+### 1) Game selection where the user picks the game to mod
 <img src="images/Game_selection.jpg" alt="Game Selection Screen" width="300" height="auto">
 
 ---
 
-### 3) Dashboard to access game related functions
+### 2) Dashboard to access game related functions
 <img src="images/Dashboard.png" alt="Dashboard Screen" width="300" height="auto">
 
 ---
 
-### 4) Setting function to customize the program
+### 3) Setting function to customize the program
 <img src="images/Settings.jpg" alt="Settings Screen" width="300" height="auto">
 
 ---
 
-### 5) Mod library with lists of mods available and installed to make changes
+### 4) Mod library with lists of mods available and installed to make changes
 <img src="images/Game_library.jpg" alt="Mod Library Screen" width="300" height="auto">
 
 ---
 
-### 6) Installation screen to show installation progress
+### 5) Installation screen to show installation progress
 <img src="images/Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
 
 ---
 
-### 7) Logs/Diagnostics screen to show the end result of a failed installation
+### 6) Logs/Diagnostics screen to show the end result of a failed installation
 <img src="images/Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
 
 ---
 
-### 8) Logs/Diagnostics screen to show the end result of a succesful installation
+### 7) Logs/Diagnostics screen to show the end result of a succesful installation
 <img src="images/Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
 
 ---
