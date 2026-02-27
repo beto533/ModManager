@@ -64,3 +64,22 @@ target_link_libraries(mod
   PRIVATE ftxui::component
   PRIVATE nlohmann_json::nlohmann_json
 )
+
+add_executable(app
+  src/AppManager.cpp
+  src/main.cpp
+)
+
+target_include_directories(app PRIVATE include)
+
+target_link_libraries(app
+  PRIVATE ftxui::screen
+  PRIVATE ftxui::dom
+  PRIVATE ftxui::component
+  PRIVATE nlohmann_json::nlohmann_json
+)
+
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+  target_link_libraries(app PRIVATE stdc++fs)
+endif()
