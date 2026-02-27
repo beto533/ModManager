@@ -4,6 +4,8 @@
 int main() {
     GameStorage storage("data/games.json");
 
+    storage.printGames();
+
     try {
         //registering new random games
         storage.registerGame({"Skyrim", "1.0.0"});
@@ -12,10 +14,28 @@ int main() {
         std::cout << "Note: " << e.what() << std::endl;
     }
 
-    //print games
-    std::cout << "Registered games:" << std::endl;
-    for (const auto& game : storage.getGames()) {
-        std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
+    storage.printGames();
+
+    try {
+        storage.registerGame({"Skyrim", "1.0.0"});
+    } catch (const std::exception& e) {
+        std::cout << "Duplicate test: " << e.what() << std::endl;
+    }
+
+    try {
+        storage.removeGame("Skyrim");
+        std::cout << "Skyrim removed successfully." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
+
+    storage.printGames();
+
+    try {
+        storage.removeGame("Skyrim");
+        std::cout << "Skyrim removed successfully." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
     }
 
     try {
@@ -23,6 +43,8 @@ int main() {
     } catch (const std::exception& e) {
         std::cout << "Duplicate test: " << e.what() << std::endl;
     }
+
+    storage.printGames();
 
     return 0;
 }

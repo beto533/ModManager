@@ -7,7 +7,7 @@ using std::ifstream;
 using std::ofstream;
 
 GameStorage::GameStorage(const string& filename) : filename_(filename) {
-    load();
+    load(); //load games json file at startup
 }
 
 void GameStorage::load() {
@@ -45,9 +45,38 @@ void GameStorage::registerGame(const Game& game) {
     }
 
     games_.push_back(game);
-    save(); //auto save to JSON
+    save(); //autosave change to JSON
+}
+
+void GameStorage::removeGame(const string& gameName) {
+    bool found = false;
+
+    for (int i = 0; i < games_.size(); ++i) {
+        if (games_[i].name == gameName) {
+            games_.erase(games_.begin() + i);
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        throw std::runtime_error("Game not found: " + gameName);
+    }
+    save(); //autosave change to JSON
 }
 
 vector<Game> GameStorage::getGames() const {
     return games_;
+}
+
+void GameStorage::printGames() const {
+    if (games_.empty()) {
+        std::cout << "No games registered." << std::endl;
+        return;
+    }
+
+    std::cout << "Registered games:" << std::endl;
+    for (const auto& game : games_) {
+        std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
+    }
 }

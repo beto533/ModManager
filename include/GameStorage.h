@@ -13,9 +13,11 @@ class GameStorage {
 		void save() const; //save our games vector to the JSON file
 
 		void registerGame(const Game& game); //add a game to games vector
-		vector<Game> getGames() const; //return vector with games
+		void removeGame(const string& gameName); // remove a game
 
-		// void removeGame(const string& GameName) const; // remove a game
+		vector<Game> getGames() const; //return vector with games
+		void printGames() const;
+
 		// vector<Game> findGameByName(const string& name) const; //find game
 		// bool gameExists(const string& name) const;
 
