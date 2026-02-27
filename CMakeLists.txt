@@ -37,8 +37,12 @@ add_executable(profile src/profile.cpp)
 target_compile_definitions(profile PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}")
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
-  PRIVATE stdc++fs
 )
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(profile PRIVATE stdc++fs)
+endif()
+
 
 target_include_directories(profile
   PRIVATE include
