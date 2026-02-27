@@ -150,35 +150,6 @@ void ModManager::save(const Mod& mod) {
     }
 
     mods.push_back(mod);
-<<<<<<< HEAD
-    saveMods(mods);
-}
-
-int main() {
-    ModManager storage("data/mods.json");
-
-    try {
-        //registering new random mods
-        storage.registerMod({"ModName","GameName", "1.0.0", {"Dependency 1", "Dependency 2"}});
-        storage.registerMod({"ModName2","GameName2", "1.1.0", {"Dependency 4"}});
-    } catch (const std::exception& e) {
-        std::cout << "Note: " << e.what() << std::endl;
-    }
-
-    //load mods
-    auto mods = storage.loadMods();
-
-    //print mods
-    std::cout << "Registered mods:" << std::endl;
-    for (const auto& mod : mods) {
-        std::cout << "- " << mod.name 
-                    << ", " << mod.game
-                    << ", (v" << mod.version << ") "
-                    << ", Dependencies: "
-                    << std::endl;
-    }
-
-=======
     writeAllMods(modsJsonPath, mods);
 }
 
@@ -198,6 +169,5 @@ bool ModManager::deleteById(const std::string& modId) {
 }
 
 int main() {
->>>>>>> master
     return 0;
 }
