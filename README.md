@@ -29,8 +29,17 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 - Mod Storage Database is an I/O JSON File
 
 ## Class UML Diagram
-<img src="images/classdiagram.png" alt="UML Diagram" width="500" height="auto">
-The game engine class is the main class which loads up the mod loader class. The mod loader class itself does most of our features and holds our mods list. It also use FileSystem to check/create the directory path and the event bus class to register the mods. The mods class holds the mod metadata.
+<img src="images/UMLclass.png" alt="UML Diagram" width="500" height="auto">
+The AppManager class integrates the ModManager, GameStorage and ProfileManager classes to work together.
+The GameStorage class is in charge of creating a games.json file, which contains all of our registered games. This class is able to read the file and update, remove, and add games. 
+The ModManager class is in charge of creating a mods.json file, which contains all of our registered mods. This class is able to read the file and update, remove, and add mods. 
+The Profile class defines a specific configuration for a game, identified by a unique name. It encapsulates a list of Mod objects associated with this  configuration. This profile's details are  managed through a dedicated JSON file.
+The ProfileManager class does the overall management of multiple profiles. It enables operations such as creating new profiles, listing existing ones, and switching the active profile. Any modifications to mods are routed through the ProfileManager to the currently selected Profile.
+
+SOLID Principles being followed:
+SRP: Follows SRP since each class manages its own domain, games, mods, profiles and AppManager doesn't have any internal logic, just coordinates the three classes together.
+OCP: We can extend our program by adding new manager/functionalities without modyfing AppManager.
+We applied these principles by creating the AppManager class, which integrates our games, mods, and profiles classes together without issues. This is better for our code also because it will allow us to add future functionality without having conflicts with the other classes.
 
 ## UI Diagram
 <img src="images/Flowchart.drawio.png" alt="ui diagram" width="500" height="auto">
