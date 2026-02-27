@@ -16,11 +16,10 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 # Executables
 
 # GAMES
-add_executable(register_game
-  src/register_game.cpp
+add_executable(game
   src/GameStorage.cpp
 )
-target_link_libraries(register_game
+target_link_libraries(game
   PRIVATE nlohmann_json::nlohmann_json
 )
 # MODS
@@ -50,7 +49,7 @@ target_include_directories(mod
   PRIVATE include
 )
 
-target_include_directories(register_game
+target_include_directories(game
   PRIVATE include
 )
 

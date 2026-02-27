@@ -51,3 +51,30 @@ void GameStorage::registerGame(const Game& game) {
 vector<Game> GameStorage::getGames() const {
     return games_;
 }
+
+//For testing
+int main() {
+    GameStorage storage("data/games.json");
+
+    try {
+        //registering new random games
+        storage.registerGame({"Skyrim", "1.0.0"});
+        storage.registerGame({"Minecraft", "1.20.1"});
+    } catch (const std::exception& e) {
+        std::cout << "Note: " << e.what() << std::endl;
+    }
+
+    //print games
+    std::cout << "Registered games:" << std::endl;
+    for (const auto& game : storage.getGames()) {
+        std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
+    }
+
+    try {
+        storage.registerGame({"Skyrim", "1.0.0"});
+    } catch (const std::exception& e) {
+        std::cout << "Duplicate test: " << e.what() << std::endl;
+    }
+
+    return 0;
+}
