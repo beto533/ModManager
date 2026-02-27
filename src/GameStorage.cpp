@@ -7,7 +7,7 @@ using std::ifstream;
 using std::ofstream;
 
 GameStorage::GameStorage(const string& filename) : filename_(filename) {
-    load();
+    load(); //load games json file at startup
 }
 
 void GameStorage::load() {
@@ -45,16 +45,47 @@ void GameStorage::registerGame(const Game& game) {
     }
 
     games_.push_back(game);
-    save(); //auto save to JSON
+    save(); //autosave change to JSON
+}
+
+void GameStorage::removeGame(const string& gameName) {
+    bool found = false;
+
+    for (int i = 0; i < games_.size(); ++i) {
+        if (games_[i].name == gameName) {
+            games_.erase(games_.begin() + i);
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        throw std::runtime_error("Game not found: " + gameName);
+    }
+    save(); //autosave change to JSON
 }
 
 vector<Game> GameStorage::getGames() const {
     return games_;
 }
 
-//For testing
+void GameStorage::printGames() const {
+    if (games_.empty()) {
+        std::cout << "No games registered." << std::endl;
+        return;
+    }
+
+    std::cout << "Registered games:" << std::endl;
+    for (const auto& game : games_) {
+        std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
+    }
+}
+
+
 int main() {
     GameStorage storage("data/games.json");
+
+    storage.printGames();
 
     try {
         //registering new random games
@@ -64,10 +95,28 @@ int main() {
         std::cout << "Note: " << e.what() << std::endl;
     }
 
-    //print games
-    std::cout << "Registered games:" << std::endl;
-    for (const auto& game : storage.getGames()) {
-        std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
+    storage.printGames();
+
+    try {
+        storage.registerGame({"Skyrim", "1.0.0"});
+    } catch (const std::exception& e) {
+        std::cout << "Duplicate test: " << e.what() << std::endl;
+    }
+
+    try {
+        storage.removeGame("Skyrim");
+        std::cout << "Skyrim removed successfully." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
+
+    storage.printGames();
+
+    try {
+        storage.removeGame("Skyrim");
+        std::cout << "Skyrim removed successfully." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
     }
 
     try {
@@ -75,6 +124,8 @@ int main() {
     } catch (const std::exception& e) {
         std::cout << "Duplicate test: " << e.what() << std::endl;
     }
+
+    storage.printGames();
 
     return 0;
 }
