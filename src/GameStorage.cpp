@@ -1,13 +1,13 @@
-#include "GameManager.h"
+#include "GameStorage.h"
 #include <fstream>
 #include <stdexcept>
 
 using std::ifstream;
 using std::ofstream;
 
-GameManager::GameManager(const string& filename) : filename_(filename) {}
+GameStorage::GameStorage(const string& filename) : filename_(filename) {}
 
-vector<Game> GameManager::loadGames() const {
+vector<Game> GameStorage::loadGames() const {
     ifstream file(filename_);
 
     if (!file.is_open()) {
@@ -20,7 +20,7 @@ vector<Game> GameManager::loadGames() const {
     return j.get<vector<Game>>();
 }
 
-void GameManager::saveGame(const vector<Game>& games) const {
+void GameStorage::saveGame(const vector<Game>& games) const {
     ofstream file(filename_);
 
     if (!file.is_open()) {
@@ -31,7 +31,7 @@ void GameManager::saveGame(const vector<Game>& games) const {
     file << j.dump(4);
 }
 
-void GameManager::registerGame(const Game& game) const {
+void GameStorage::registerGame(const Game& game) const {
     auto games = loadGames();
 
     for (const auto& g : games) {

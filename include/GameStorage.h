@@ -1,13 +1,13 @@
-#ifndef GAMEMANAGER_H
-#define GAMEMANAGER_H
+#ifndef GAMESTORAGE_H
+#define GAMESTORAGE_H
 
 #include <vector>
 #include <string>
 #include "Game.h"
 
-class GameManager {
+class GameStorage {
 	public:
-		explicit GameManager(const string& filename);
+		explicit GameStorage(const string& filename);
 
 		vector<Game> loadGames() const;
 		void saveGame(const vector<Game>& games) const;
