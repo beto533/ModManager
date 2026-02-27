@@ -65,7 +65,7 @@ void GameStorage::removeGame(const string& gameName) {
     save(); //autosave change to JSON
 }
 
-vector<Game> GameStorage::getGames() const {
+const vector<Game>& GameStorage::getGames() const {
     return games_;
 }
 
@@ -79,6 +79,15 @@ void GameStorage::printGames() const {
     for (const auto& game : games_) {
         std::cout << "- " << game.name << " (v" << game.version << ")" << std::endl;
     }
+}
+
+const Game& GameStorage::getGame(const string& name) const {
+    for (const auto& game: games_) {
+        if (game.name == name) {
+            return game;
+        }
+    }
+    throw std::runtime_error("Game not found: " + name);
 }
 
 
@@ -126,6 +135,20 @@ int main() {
     }
 
     storage.printGames();
+
+    try {
+        const Game& game = storage.getGame("Skyrim");
+        std::cout << "Found game: " << game.name << " version " << game.version << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
+
+    try {
+        const Game& game = storage.getGame("Fail");
+        std::cout << game.name << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
 
     return 0;
 }
