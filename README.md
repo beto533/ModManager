@@ -29,7 +29,7 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 - Mod Storage Database is an I/O JSON File
 
 ## Class UML Diagram
-<img src="images/classdiagram.png" alt="UML Diagram" width="500" height="auto">
+<img src="images/UMLclass.png" alt="UML Diagram" width="500" height="auto">
 The AppManager class integrates the ModManager, GameStorage and ProfileManager classes to work together.
 The GameStorage class is in charge of creating a games.json file, which contains all of our registered games. This class is able to read the file and update, remove, and add games. 
 The ModManager class is in charge of creating a mods.json file, which contains all of our registered mods. This class is able to read the file and update, remove, and add mods. 
