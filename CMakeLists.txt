@@ -86,3 +86,7 @@ target_link_libraries(menu
 target_include_directories(menu
   PRIVATE include
 )
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(menu PRIVATE stdc++fs)
+endif()
