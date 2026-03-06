@@ -21,6 +21,7 @@ file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
 # GAMES
 add_executable(game
   src/GameStorage.cpp
+  src/GameTest.cpp
 )
 target_compile_definitions(game PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}")
 target_link_libraries(game

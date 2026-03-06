@@ -37,7 +37,7 @@ int main()
     string gameStoreFilename = "data/games.json";
     GameStorage GamesList(gameStoreFilename);
 
-    for (Game g : GamesList.loadGames())
+    for (Game g : GamesList.getGames())
     {
         // cout << g.name << " " << g.version << endl;
         menu_entries[0].push_back(g.name);
@@ -60,7 +60,7 @@ int main()
                 hbox({
                     vbox({
                           text("Current Game: " +
-                              (GamesList.loadGames().at(menu_selected[0]).name)),
+                              (GamesList.getGames().at(menu_selected[0]).name)),
                           text("Profile:      Profile_One"),
   
                           //   text("menu_selected[2]     = " +
@@ -68,7 +68,7 @@ int main()
                     }),
                     vbox({
                           text(" Current Game: " +
-                              (GamesList.loadGames().at(menu_selected[0]).name)),
+                              (GamesList.getGames().at(menu_selected[0]).name)),
                           text(" Profile:      Profile_One"),
   
                           //   text("menu_selected[2]     = " +
