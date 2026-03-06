@@ -1,0 +1,32 @@
+name: CI
+
+on: 
+  push: 
+    branches: ['**']
+  pull_request:
+    branches: [ master ]
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+      with: 
+        submodules: recursive
+
+    - name: Install CMake and g++
+      run: sudo apt-get update && sudo apt-get install -y cmake g++
+
+    - name: Running CMake
+      run: cmake .
+
+    - name: Run Make
+      run: make
+
+    - name: Run executables
+      run: |
+        ./build/game
+        ./build/mod
+        ./build/profile
+        

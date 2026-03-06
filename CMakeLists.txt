@@ -3,12 +3,8 @@ project(ModManager VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-# Optional: specify C++ standard
-set(JSON_BuildTests OFF CACHE INTERNAL "")
-
-# Terminal UI Cmake
+# Terminal UI && JSON
 add_subdirectory(external/ftxui)
 add_subdirectory(external/json) 
 
@@ -16,15 +12,18 @@ add_subdirectory(external/json)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
+set(RUNTIME_DATA_DIR "${CMAKE_BINARY_DIR}/data")
+file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
+
 
 # Executables
 
 # GAMES
-add_executable(register_game
-  src/register_game.cpp
+add_executable(game
   src/GameStorage.cpp
 )
-target_link_libraries(register_game
+target_compile_definitions(game PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}")
+target_link_libraries(game
   PRIVATE nlohmann_json::nlohmann_json
 )
 # MODS
@@ -43,20 +42,21 @@ add_executable(profile
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
 )
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(profile PRIVATE stdc++fs)
+endif()
+
 
 target_include_directories(profile
   PRIVATE include
 )
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
-    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-    target_link_libraries(profile stdc++fs)
-endif()
 
 target_include_directories(mod
   PRIVATE include
 )
 
-target_include_directories(register_game
+target_include_directories(game
   PRIVATE include
 )
 
