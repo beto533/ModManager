@@ -42,6 +42,7 @@ add_executable(profile
 )
 target_link_libraries(profile
   PRIVATE nlohmann_json::nlohmann_json
+  PRIVATE gmock gtest gtest_main
 )
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
     CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
@@ -59,14 +60,6 @@ target_include_directories(mod
 
 target_include_directories(game
   PRIVATE include
-)
-
-add_executable(profile_test
-  src/ProfileTest.cpp
-)
-
-TARGET_LINK_LIBRARIES(profile_test 
-  PRIVATE gmock gtest gtest_main
 )
 
 target_link_libraries(mod
