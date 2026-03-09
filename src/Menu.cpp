@@ -48,39 +48,42 @@ int main()
         {
             Window("Games", Menu(&menu_entries[0], &menu_selected[0])),
             Window("Profiles", Menu(&menu_entries[0], &menu_selected[0])),
-            Window("Games", Menu(&menu_entries[0], &menu_selected[0])),
         },
         &menu_selected_global);
 
-    auto info = Renderer([&]
-                         {
-    int g = menu_selected_global;
-    string value = menu_entries[g][menu_selected[g]];
-    return window(text("Content"),  //
-                hbox({
-                    vbox({
-                          text("Current Game: " +
-                              (GamesList.getGames().at(menu_selected[0]).name)),
-                          text("Profile:      Profile_One"),
-  
-                          //   text("menu_selected[2]     = " +
-                          //        to_string(menu_selected[2])),
-                    }),
-                    vbox({
-                          text(" Current Game: " +
-                              (GamesList.getGames().at(menu_selected[0]).name)),
-                          text(" Profile:      Profile_One"),
-  
-                          //   text("menu_selected[2]     = " +
-                          //        to_string(menu_selected[2])),
-                    })
-                }
-            )) |
-            flex; });
+    auto info = Renderer([&] {
+        int g = menu_selected_global;
+        string value = menu_entries[g][menu_selected[g]];
+        
+        return window(
+            text("Current Profile"), 
+            hbox({
+                vbox({
+                    text("Current Game: " + (GamesList.getGames().at(menu_selected[0]).name)),
+                    text("Profile:      Profile_One"),
+                }),
+            })
+        ) | flex; }
+    );
+
+    bool bool1 = false;
+    bool bool2 = false;
+    bool bool3 = false;
+    bool bool4 = false;
+
+    auto modslist = Container::Vertical({
+        // text("Hello"),
+        Checkbox("- Mod 1", &bool1), 
+        Checkbox("- Mod 2", &bool2), 
+        Checkbox("- Mod 3", &bool3), 
+        Checkbox("- Mod 4", &bool4), 
+    });
+
 
     auto global = Container::Horizontal({
         menu_global,
         info,
+        Window("Mods List", modslist) 
     });
 
     auto screen = ScreenInteractive::TerminalOutput();
