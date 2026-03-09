@@ -47,8 +47,8 @@ int main()
     auto menu_global = Container::Vertical(
         {
             Window("Games", Menu(&menu_entries[0], &menu_selected[0])),
-            //   Window("Profiles", Menu(&menu_entries[1], &menu_selected[1])),
-            //   Window("Mods", Menu(&menu_entries[2], &menu_selected[2])),
+            Window("Profiles", Menu(&menu_entries[0], &menu_selected[0])),
+            Window("Games", Menu(&menu_entries[0], &menu_selected[0])),
         },
         &menu_selected_global);
 
