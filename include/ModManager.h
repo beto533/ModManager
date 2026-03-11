@@ -5,17 +5,19 @@
 #include <vector>
 #include "Mod.h"
 
+using namespace std;
+
 struct ModSummary {
-    std::string id;
-    std::string name;
-    std::string version;
-    std::string author;
+    string id;
+    string name;
+    string version;
+    string author;
 };
 
 struct ModMetadata {
-    std::string name;
-    std::string version;
-    std::string author;
+    string name;
+    string version;
+    string author;
 };
 
 struct ModSource {
@@ -24,22 +26,22 @@ struct ModSource {
 
 class ModManager {
 private:
-    std::string modsJsonPath; /// modsJsonPath : string
+    string modsJsonPath; /// modsJsonPath : string
 
 public:
-    explicit ModManager(const std::string& modsJsonPath);
+    explicit ModManager(const string& modsJsonPath);
 
-    std::vector<ModSummary> listMods();                           // + listMods()
-    Mod getMod(const std::string& modId);                         // + getMod(modId)
-    std::string importMod(const ModSource& modSource);            // + importMod(modSource)
-    bool removeMod(const std::string& modId);                     // + removeMod(modId)
-    bool updateModMetadata(const std::string& modId, const ModMetadata& meta); // + updateModMetadata(...)
+    vector<ModSummary> listMods();                           // + listMods()
+    Mod getMod(const string& modId);                         // + getMod(modId)
+    string importMod(const ModSource& modSource);            // + importMod(modSource)
+    bool removeMod(const string& modId);                     // + removeMod(modId)
+    bool updateModMetadata(const string& modId, const ModMetadata& meta); // + updateModMetadata(...)
 
 private:
-    std::vector<ModSummary> loadIndex();          // - loadIndex()
-    Mod loadById(const std::string& modId);       // - loadById(modId)
+    vector<ModSummary> loadIndex();          // - loadIndex()
+    Mod loadById(const string& modId);       // - loadById(modId)
     void save(const Mod& mod);                    // - save(mod)
-    bool deleteById(const std::string& modId);    // - deleteById(modId)
+    bool deleteById(const string& modId);    // - deleteById(modId)
 };
 
 #endif

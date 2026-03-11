@@ -5,8 +5,7 @@
 #include <vector>
 #include <nlohmann/json.hpp>
 
-using std::string;
-using std::vector;
+using namespace std;
 using json = nlohmann::json;
 
 struct Game {

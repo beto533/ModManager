@@ -1,16 +1,14 @@
-#ifndef PROFILE
-#define PROFILE
+#ifndef PROFILE_H
+#define PROFILE_H
 
-#include "ProfileManager.h"
+#include <string>
+#include <vector>
+#include "Mod.h"
+#include "Game.h"
 
-struct Mod {
-    string name = "MOD_NAME";
-    string version = "1.00"; 
-    vector<string> dependencies;
-};
+using namespace std;
 
 class Profile {
-    
     public:
         Profile(string name, Game game);
         ~Profile();
@@ -21,6 +19,7 @@ class Profile {
         void removeMod(Mod mod);
 
         string getName();
+        
     private:
         string profileName;
         string jsonName;
