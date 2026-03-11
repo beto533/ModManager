@@ -5,15 +5,20 @@
 #include <vector>
 #include <../external/json/single_include/nlohmann/json.hpp>
 
+using namespace std;
 using json = nlohmann::json;
 
 struct Mod {
-    std::string name;
-    std::string version;
-    std::vector<std::string> dependencies;
+    string name;
+    string version;
+    vector<string> dependencies;
 
     bool isValid() const {
         return !name.empty() && !version.empty() && !dependencies.empty();
+    }
+    
+    bool operator==(const Mod& other) const {
+        return name == other.name && version == other.version;
     }
 };
 
