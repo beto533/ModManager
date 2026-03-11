@@ -18,23 +18,23 @@ file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
 enable_testing()
 
 # APP
-add_executable(app
-  src/Main.cpp
+add_executable(app.out
+  src/AppTest.cpp
   src/AppManager.cpp
   src/GameStorage.cpp
   src/ModManager.cpp
   src/ProfileManager.cpp
 )
 
-target_include_directories(app
+target_include_directories(app.out
   PRIVATE include
 )
 
-target_compile_definitions(app
+target_compile_definitions(app.out
   PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}"
 )
 
-target_link_libraries(app
+target_link_libraries(app.out
   PRIVATE ftxui::screen
   PRIVATE ftxui::dom
   PRIVATE ftxui::component
@@ -43,20 +43,20 @@ target_link_libraries(app
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
     CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-    target_link_libraries(app PRIVATE stdc++fs)
+    target_link_libraries(app.out PRIVATE stdc++fs)
 endif()
 
 # PROFILE TESTS
-add_executable(profile_test
+add_executable(profile_test.out
   src/ProfileTest.cpp
   src/ProfileManager.cpp
 )
 
-target_include_directories(profile_test
+target_include_directories(profile_test.out
   PRIVATE include
 )
 
-target_link_libraries(profile_test
+target_link_libraries(profile_test.out
   PRIVATE GTest::gtest
   PRIVATE GTest::gtest_main
   PRIVATE GTest::gmock
