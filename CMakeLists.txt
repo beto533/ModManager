@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Terminal UI && JSON
 add_subdirectory(external/ftxui)
 add_subdirectory(external/json) 
+add_subdirectory(external/googletest) 
 
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
@@ -14,7 +15,6 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 
 set(RUNTIME_DATA_DIR "${CMAKE_BINARY_DIR}/data")
 file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
-
 
 # Executables
 
@@ -57,6 +57,13 @@ target_include_directories(game
   PRIVATE include
 )
 
+add_executable(profile_test
+  src/ProfileTest.cpp
+)
+
+TARGET_LINK_LIBRARIES(profile_test 
+  PRIVATE gmock gtest gtest_main
+)
 
 target_link_libraries(mod
   PRIVATE ftxui::screen
