@@ -2,18 +2,21 @@
 #define MOD_H
 
 #include <string>
+#include <vector>   
 #include <nlohmann/json.hpp>
 
+using namespace std;
 using json = nlohmann::json;
 
 struct Mod {
-    std::string id;
-    std::string name;
-    std::string version;
-    std::string author;
+    string id = "";
+    string name = "MOD_NAME";
+    string version = "1.00";
+    string author = "";
+    vector<string> dependencies;
 
     bool isValid() const {
-        return !id.empty() && !name.empty() && !version.empty() && !author.empty();
+        return !name.empty() && !version.empty();
     }
 };
 

@@ -6,9 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Terminal UI && JSON
 add_subdirectory(external/ftxui)
-add_subdirectory(external/json) 
-add_subdirectory(external/googletest) 
-
+add_subdirectory(external/json)
+add_subdirectory(external/googletest)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
@@ -16,74 +15,75 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 set(RUNTIME_DATA_DIR "${CMAKE_BINARY_DIR}/data")
 file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
 
-# Executables
+enable_testing()
 
-# GAMES
-add_executable(game
+# APP
+add_executable(app.out
+  src/AppTest.cpp
+  src/AppManager.cpp
   src/GameStorage.cpp
-  src/GameTest.cpp
-)
-target_compile_definitions(game PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}")
-target_link_libraries(game
-  PRIVATE nlohmann_json::nlohmann_json
-)
-# MODS
-add_executable(mod
   src/ModManager.cpp
-)
-target_link_libraries(mod
-  PRIVATE nlohmann_json::nlohmann_json
-)
-  
-# PROFILE 
-add_executable(profile 
-  src/ProfileTest.cpp
   src/ProfileManager.cpp
 )
-target_link_libraries(profile
-  PRIVATE nlohmann_json::nlohmann_json
-  PRIVATE gmock gtest gtest_main
-)
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
-    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-    target_link_libraries(profile PRIVATE stdc++fs)
-endif()
 
-
-target_include_directories(profile
+target_include_directories(app.out
   PRIVATE include
 )
 
-target_include_directories(mod
-  PRIVATE include
+target_compile_definitions(app.out
+  PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}"
 )
 
-target_include_directories(game
-  PRIVATE include
-)
-
-target_link_libraries(mod
+target_link_libraries(app.out
   PRIVATE ftxui::screen
   PRIVATE ftxui::dom
   PRIVATE ftxui::component
   PRIVATE nlohmann_json::nlohmann_json
+  PRIVATE gmock gtest gtest_main
 )
 
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(app.out PRIVATE stdc++fs)
+endif()
+
+# PROFILE TESTS
+add_executable(profile_test.out
+  src/ProfileTest.cpp
+  src/ProfileManager.cpp
+)
+
+target_include_directories(profile_test.out
+  PRIVATE include
+)
+
+target_link_libraries(profile_test.out
+  PRIVATE GTest::gtest
+  PRIVATE GTest::gtest_main
+  PRIVATE GTest::gmock
+  PRIVATE nlohmann_json::nlohmann_json
+)
+
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(profile_test PRIVATE stdc++fs)
+endif()
+
 # Menu
-add_executable(menu 
+add_executable(menu.out
   src/Menu.cpp
   # src/ModManager.cpp
 
   src/ProfileManager.cpp
   src/GameStorage.cpp
 )
-target_link_libraries(menu
+target_link_libraries(menu.out
   PRIVATE ftxui::screen
   PRIVATE ftxui::dom
   PRIVATE ftxui::component
   PRIVATE nlohmann_json::nlohmann_json
 )
-target_include_directories(menu
+target_include_directories(menu.out
   PRIVATE include
 )
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND

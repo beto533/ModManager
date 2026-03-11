@@ -5,10 +5,11 @@
 #include <algorithm>
 #include <cctype>
 
+using namespace std;
 using json = nlohmann::json;
 
-static std::vector<Mod> readAllModsOrEmpty(const std::string& path) {
-    std::ifstream in(path);
+static vector<Mod> readAllModsOrEmpty(const string& path) {
+    ifstream in(path);
     if (!in.is_open()) {
         return {}; // missing file => empty storage
     }
@@ -17,33 +18,33 @@ static std::vector<Mod> readAllModsOrEmpty(const std::string& path) {
     in >> j;
 
     if (!j.is_array()) {
-        throw std::runtime_error("mods.json must be a JSON array");
+        throw runtime_error("mods.json must be a JSON array");
     }
 
     // Extra fields in JSON objects are ignored by from_json(Mod&).
-    return j.get<std::vector<Mod>>();
+    return j.get<vector<Mod>>();
 }
 
-static void writeAllMods(const std::string& path, const std::vector<Mod>& mods) {
-    std::ofstream out(path);
+static void writeAllMods(const string& path, const vector<Mod>& mods) {
+    ofstream out(path);
     if (!out.is_open()) {
-        throw std::runtime_error("Failed to open mods file for writing: " + path);
+        throw runtime_error("Failed to open mods file for writing: " + path);
     }
     json j = mods;
     out << j.dump(4);
 }
 
-static std::string normalizeId(const std::string& s) {
-    std::string out;
+static string normalizeId(const string& s) {
+    string out;
     out.reserve(s.size());
 
     for (unsigned char c : s) {
-        if (std::isalnum(c)) out.push_back((char)std::tolower(c));
+        if (isalnum(c)) out.push_back((char)tolower(c));
         else if (c == ' ' || c == '-' || c == '_' || c == '.') out.push_back('-');
     }
 
     // collapse
-    out.erase(std::unique(out.begin(), out.end(),
+    out.erase(unique(out.begin(), out.end(),
                           [](char a, char b){ return a == '-' && b == '-'; }),
               out.end());
 
@@ -54,30 +55,30 @@ static std::string normalizeId(const std::string& s) {
     return out;
 }
 
-static std::string makeIdFrom(const Mod& m) {
+static string makeIdFrom(const Mod& m) {
     // name-version-author
     return normalizeId(m.name + "-" + m.version + "-" + m.author);
 }
 
-ModManager::ModManager(const std::string& modsJsonPath_)
+ModManager::ModManager(const string& modsJsonPath_)
     : modsJsonPath(modsJsonPath_) {}
 
-std::vector<ModSummary> ModManager::listMods() {
+vector<ModSummary> ModManager::listMods() {
     return loadIndex();
 }
 
-Mod ModManager::getMod(const std::string& modId) {
+Mod ModManager::getMod(const string& modId) {
     return loadById(modId);
 }
 
-std::string ModManager::importMod(const ModSource& modSource) {
+string ModManager::importMod(const ModSource& modSource) {
     Mod mod = modSource.mod;
 
     if (mod.id.empty()) {
         mod.id = makeIdFrom(mod);
     }
     if (!mod.isValid()) {
-        throw std::runtime_error("Mod missing required fields (id/name/version/author)");
+        throw runtime_error("Mod missing required fields (id/name/version/author)");
     }
 
     // Upsert into JSON storage
@@ -85,11 +86,11 @@ std::string ModManager::importMod(const ModSource& modSource) {
     return mod.id;
 }
 
-bool ModManager::removeMod(const std::string& modId) {
+bool ModManager::removeMod(const string& modId) {
     return deleteById(modId);
 }
 
-bool ModManager::updateModMetadata(const std::string& modId, const ModMetadata& meta) {
+bool ModManager::updateModMetadata(const string& modId, const ModMetadata& meta) {
     auto mods = readAllModsOrEmpty(modsJsonPath);
 
     for (auto& m : mods) {
@@ -99,7 +100,7 @@ bool ModManager::updateModMetadata(const std::string& modId, const ModMetadata& 
             m.author = meta.author;
 
             if (!m.isValid()) {
-                throw std::runtime_error("Updated metadata becomes invalid");
+                throw runtime_error("Updated metadata becomes invalid");
             }
 
             writeAllMods(modsJsonPath, mods);
@@ -109,10 +110,10 @@ bool ModManager::updateModMetadata(const std::string& modId, const ModMetadata& 
     return false;
 }
 
-std::vector<ModSummary> ModManager::loadIndex() {
+vector<ModSummary> ModManager::loadIndex() {
     auto mods = readAllModsOrEmpty(modsJsonPath);
 
-    std::vector<ModSummary> out;
+    vector<ModSummary> out;
     out.reserve(mods.size());
 
     for (const auto& m : mods) {
@@ -121,13 +122,13 @@ std::vector<ModSummary> ModManager::loadIndex() {
     return out;
 }
 
-Mod ModManager::loadById(const std::string& modId) {
+Mod ModManager::loadById(const string& modId) {
     auto mods = readAllModsOrEmpty(modsJsonPath);
 
     for (const auto& m : mods) {
         if (m.id == modId) return m;
     }
-    throw std::runtime_error("Mod not found: " + modId);
+    throw runtime_error("Mod not found: " + modId);
 }
 
 void ModManager::save(const Mod& mod) {
@@ -145,7 +146,7 @@ void ModManager::save(const Mod& mod) {
     // Optiona
     for (const auto& m : mods) {
         if (m.name == mod.name && m.version == mod.version && m.author == mod.author) {
-            throw std::runtime_error("Mod already exists with same name/version/author");
+            throw runtime_error("Mod already exists with same name/version/author");
         }
     }
 
@@ -153,12 +154,12 @@ void ModManager::save(const Mod& mod) {
     writeAllMods(modsJsonPath, mods);
 }
 
-bool ModManager::deleteById(const std::string& modId) {
+bool ModManager::deleteById(const string& modId) {
     auto mods = readAllModsOrEmpty(modsJsonPath);
 
-    const std::size_t oldSize = mods.size();
+    const size_t oldSize = mods.size();
 
-    mods.erase(std::remove_if(mods.begin(), mods.end(),
+    mods.erase(remove_if(mods.begin(), mods.end(),
                               [&](const Mod& m){ return m.id == modId; }),
                mods.end());
 
@@ -166,8 +167,4 @@ bool ModManager::deleteById(const std::string& modId) {
 
     writeAllMods(modsJsonPath, mods);
     return true;
-}
-
-int main() {
-    return 0;
 }
