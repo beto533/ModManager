@@ -42,51 +42,71 @@ OCP: We can extend our program by adding new manager/functionalities without mod
 We applied these principles by creating the AppManager class, which integrates our games, mods, and profiles classes together without issues. This is better for our code also because it will allow us to add future functionality without having conflicts with the other classes.
 
 ## UI Diagram
-<img src="images/ui_diagram.png" alt="ui diagram" width="500" height="auto">
-Our UI diagram is pretty straight forward with a login screen which then loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
+<img src="images/Flowchart.drawio.png" alt="ui diagram" width="500" height="auto">
+Our UI diagram is pretty straight forward it loads up the game library. From there you can pick or change the game which proceeds to the dashboard that has the mod library and the settings as well. It will have an installation screen as well as logs/diagnostics. Then you can launch the game.
 
 ## Screen layouts
 
-### 1) Login screen where the user or creator signs in.
-<img src="images/Login_screen.jpg" alt="Login Screen" width="300" height="auto">
-
 ---
 
-### 2) Game selection where the user picks the game to mod
-<img src="images/Game_selection.jpg" alt="Game Selection Screen" width="300" height="auto">
-
----
-
-### 3) Dashboard to access game related functions
+### 1) Dashboard to access game related functions
 <img src="images/Dashboard.png" alt="Dashboard Screen" width="300" height="auto">
 
 ---
 
-### 4) Setting function to customize the program
+### 2) Setting function to customize the program
 <img src="images/Settings.jpg" alt="Settings Screen" width="300" height="auto">
 
 ---
 
-### 5) Mod library with lists of mods available and installed to make changes
+### 3) Mod library with lists of mods available and installed to make changes
 <img src="images/Game_library.jpg" alt="Mod Library Screen" width="300" height="auto">
 
 ---
 
-### 6) Installation screen to show installation progress
+### 4) External Mod Workshop where mods are available
+<img src="images/modworkshop.png" alt="Mod Library Screen" width="300" height="auto">
+
+---
+
+### 5) Installation screen to show installation progress
 <img src="images/Installation_screen.jpg" alt="Installation Screen" width="300" height="auto">
 
 ---
 
-### 7) Logs/Diagnostics screen to show the end result of a failed installation
+### 6) Logs/Diagnostics screen to show the end result of a failed installation
 <img src="images/Logs_diagnostics.png" alt="Log Screen" width="300" height="auto">
 
 ---
 
-### 8) Logs/Diagnostics screen to show the end result of a succesful installation
+### 7) Logs/Diagnostics screen to show the end result of a succesful installation
 <img src="images/Logs_diagnostics_2.jpg" alt="Log Screen" width="300" height="auto">
 
 ---
 
+
+ > ## Phase III
+ > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
+ 
+ > BEFORE the meeting you should do the following:
+ > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
+ > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
+ >   * A new class diagram incorporating your changes after considering the SOLID principles.
+ >   * For each update in your class diagram, you must explain in 3-4 sentences:
+ >     * What SOLID principle(s) did you apply?
+ >     * How did you apply it? i.e. describe the change.
+ >     * How did this change help you write better code?
+ > * Perform a new sprint plan like you did in Phase II.
+ > * Make sure that your README file (and Project board) are up-to-date reflecting the current status of your project and the most recent class diagram. Previous versions of the README file should still be visible through your commit history.
+>  * Each team member should also submit the Peer Evaluation Form on Canvas for phase III. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for phase III, and a description of their contributions. Remember that each team member should submit the form individually.
+ 
+> During the meeting with your reader you will discuss: 
+ > * How effective your last sprint was (each member should talk about what they did)
+ > * Any tasks that did not get completed last sprint, and how you took them into consideration for this sprint
+ > * Any bugs you've identified and created issues for during the sprint. Do you plan on fixing them in the next sprint or are they lower priority?
+ > * What tasks you are planning for this next sprint.
+
+ 
  > ## Final deliverable
  > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
  > Before the demo, you should do the following:
