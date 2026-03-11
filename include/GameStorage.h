@@ -21,7 +21,7 @@ class GameStorage {
 		void printGames() const; //print game list with game version
 
 		const Game& getGame(const string& name) const; //find a game
-		bool gameExists(const string& name) const;
+		bool gameExists(const string& name) const; //checks if a game exists
 
 	private:
 		string filename_;
