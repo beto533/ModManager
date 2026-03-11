@@ -1,21 +1,20 @@
-#ifndef PROFILE_MANAGER
-#define PROFILE_MANAGER 
+#ifndef PROFILE_MANAGER_H
+#define PROFILE_MANAGER_H
 
 #include <iostream>
 #include <fstream>
 #include <filesystem>
 #include <vector>
 #include <string>
+#include <cassert>
 
 #include <nlohmann/json.hpp>
 
-#include <Game.h>
+#include "Game.h"
+#include "Profile.h"
 
-using json = nlohmann::json;
 using namespace std;
-
-#include <Profile.h>
-
+using json = nlohmann::json;
 
 class ProfileManager {
     public:
