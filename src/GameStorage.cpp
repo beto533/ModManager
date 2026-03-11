@@ -37,10 +37,8 @@ void GameStorage::save() const {
 }
 
 void GameStorage::registerGame(const Game& game) {
-    for (const auto& g : games_) {
-        if (g.name == game.name) {
-            throw runtime_error("Game already registered");
-        }
+    if (gameExists(game.name)) {
+        throw runtime_error("Game already registered");
     }
 
     games_.push_back(game);
@@ -89,6 +87,15 @@ const Game& GameStorage::getGame(const string& name) const {
     throw std::runtime_error("Game not found: " + name);
 }
 
+bool GameStorage::gameExists(const string& name) const {
+    for (const auto& game : games_) {
+        if (game.name == name) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /*
 int main() {
     GameStorage storage("data/games.json");
@@ -134,6 +141,20 @@ int main() {
     }
 
     storage.printGames();
+
+    try {
+        const Game& game = storage.getGame("Skyrim");
+        std::cout << "Found game: " << game.name << " version " << game.version << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
+
+    try {
+        const Game& game = storage.getGame("Fail");
+        std::cout << game.name << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
 
     return 0;
 }
