@@ -12,9 +12,7 @@
 #include "ftxui/component/screen_interactive.hpp" // for Component, ScreenInteractive
 #include "ftxui/dom/elements.hpp"                 // for text, Element, operator|, window, flex, vbox
 
-#include <GameStorage.h>
-#include <ProfileManager.h>
-// #include <ModManager.h>
+#include <AppManager.h>
 
 using namespace ftxui;
 using namespace std;
@@ -26,41 +24,71 @@ Component Window(string title, Component component)
     });
 }
 
+
 int main()
 {
-    int menu_selected[] = {0, 0, 0};
+    // fields are empty because they don't do anything
+    AppManager App("data/games.json", "");
+
+    /*
+        Menu Selected
+            0. Current Game
+            1. Current Profile
+    */
+    int menu_selected[] = {0, 0};
     vector<vector<string>> menu_entries = {{}, {}, {}};
 
     // Populate Games, Profiles, Mods
 
     // Load Games
-    string gameStoreFilename = "data/games.json";
-    GameStorage GamesList(gameStoreFilename);
+    // string gameStoreFilename = "data/games.json";
+    // GameStorage GamesList(gameStoreFilename);
 
-    for (Game g : GamesList.getGames())
+    vector<vector<string>> MOCK_PROFILE = {
+        {
+            "profile_one",
+            "profile_two",
+            "profile_three",
+            "profile_four"
+        }, 
+        {
+            "profile_five",
+            "profile_six",
+            "profile_seven",
+            "profile_eight"
+        }
+    };
+
+    for (Game g : App.listGames())
     {
         // cout << g.name << " " << g.version << endl;
         menu_entries[0].push_back(g.name);
     }
 
-    int menu_selected_global = 0;
-    auto menu_global = Container::Vertical(
-        {
-            Window("Games", Menu(&menu_entries[0], &menu_selected[0])),
-            Window("Profiles", Menu(&menu_entries[0], &menu_selected[0])),
-        },
-        &menu_selected_global);
+    int selected_game = 0;
+
+    // Populate Profile Menus
+    vector<Component> profile_menus;
+    for (int i = 0; i < MOCK_PROFILE.size(); i++) {
+        profile_menus.push_back(Menu(&MOCK_PROFILE[i], &menu_selected[1]));
+    }
+    auto profile_menu_container = Container::Tab(profile_menus, &menu_selected[0]);
+
+    auto selection_menu = Container::Vertical({  
+        Window("Games", Menu(&menu_entries[0], &menu_selected[0])),
+        Window("Profiles", profile_menu_container)
+    });
 
     auto info = Renderer([&] {
-        int g = menu_selected_global;
+        int g = selected_game;
         string value = menu_entries[g][menu_selected[g]];
         
         return window(
             text("Current Profile"), 
             hbox({
                 vbox({
-                    text("Current Game: " + (GamesList.getGames().at(menu_selected[0]).name)),
-                    text("Profile:      Profile_One"),
+                    text("Current Game: " + ( App.listGames().at(menu_selected[0]).name )),
+                    text("Profile:      " + ( MOCK_PROFILE[menu_selected[0]][menu_selected[1]] ) ),
                 }),
             })
         ) | flex; }
@@ -81,7 +109,7 @@ int main()
 
 
     auto global = Container::Horizontal({
-        menu_global,
+        selection_menu,
         info,
         Window("Mods List", modslist) 
     });

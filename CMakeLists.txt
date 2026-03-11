@@ -72,8 +72,8 @@ endif()
 # Menu
 add_executable(menu.out
   src/Menu.cpp
-  # src/ModManager.cpp
-
+  src/AppManager.cpp
+  src/ModManager.cpp
   src/ProfileManager.cpp
   src/GameStorage.cpp
 )

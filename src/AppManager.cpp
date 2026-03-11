@@ -9,7 +9,12 @@ AppManager::AppManager(const string& gamesJsonPath, const string& modsJsonPath)
       gameStorage(gamesJsonPath),
       profileManager(),
       activeGameName(""),
-      activeProfileName("") {}
+      activeProfileName("") 
+{
+    string userDB = "data/user.json";
+
+
+}
 
 bool AppManager::gameExistsByName(const string& gameName) {
     vector<Game> games = gameStorage.getGames();
