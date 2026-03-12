@@ -165,6 +165,10 @@ string Profile::getGameName() {
     return gameName;
 }
 
+vector<Mod> Profile::getMods() {
+    return modsList;
+}
+
 // int main() {
 //     cout << "STARTING PROFILE TEST (Enter anything to move forward; until program exits)" << endl;
 

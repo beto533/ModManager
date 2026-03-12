@@ -41,63 +41,36 @@ int main()
     int game_selected_index = 0;
     int profile_selected_index = 0;
     vector<string> games_menu_list;
-    vector<string> profiles_menu_list;
 
     // Populate Games, Profiles, Mods
 
     
-    vector<vector<string>> MOCK_PROFILE = {
-        {
-            "profile_one",
-            "profile_two",
-            "profile_three",
-            "profile_four"
-        }, 
-        {
-            "profile_five",
-            "profile_six",
-            "profile_seven",
-            "profile_eight"
-        }
-    };
+    vector<vector<string>> PROFILE_NAMES = {};
+    vector<vector<string>> MOD_NAMES = {}
     
-    for (Game g : gameStorage.getGames())
+    for (int i = 0; i < gameStorage.getGames().size(); i++)
     {
-        // cout << g.name << " " << g.version << endl;
+        Game g = gameStorage.getGames().at(i);
         games_menu_list.push_back(g.name);
-        profileManager.createProfile("DogWater", g);
+
+        vector<string> newEmptyProfileList = {} ;
+        profileManager.createProfile("default", g);
+        PROFILE_NAMES.push_back(newEmptyProfileList);
+
+        for (Profile* p : profileManager.listProfilesByGameName(g.name)) {
+            PROFILE_NAMES[i].push_back(p->getName());
+        }
     }
     
     int selected_game = 0;
-    for (Profile* p : profileManager.listProfiles()) {
-        cout << p->getName() << endl;
-    }
-    // Populate Profile Menus
     vector<Component> profile_menus;
-    for (int i = 0; i < MOCK_PROFILE.size(); i++) {
+    for (int i = 0; i < PROFILE_NAMES.size(); i++) {
         profile_menus.push_back(Radiobox({
-            .entries = &MOCK_PROFILE[i],
+            .entries = &PROFILE_NAMES[i],
             .selected = &profile_selected_index,
         }));
     }
     auto profile_menu_container = Container::Tab(profile_menus, &game_selected_index);
-
-    // displayed_profiles = &MOCK_PROFILE[0];
-    // auto profile_menu_container = Radiobox({
-    //     .entries = displayed_profiles,
-    //     .selected = &profile_selected_index
-    // });
-    int last_game_index = -1;
-    // auto profile_menu_container = Renderer([&] {
-
-    //     // if (game_selected_index != last_game_index) {
-    //     //     last_game_index = game_selected_index;
-    //     // }
-    //     return Radiobox({
-    //         &MOCK_PROFILE[game_selected_index], 
-    //         &profile_selected_index
-    //     })->Render();
-    // });
 
     auto info = Renderer([&] {
         return window(
@@ -105,7 +78,7 @@ int main()
             hbox({
                 vbox({
                     text("   Game: " + ( gameStorage.getGames().at(game_selected_index).name )),
-                    text("Profile: " + ( MOCK_PROFILE[game_selected_index][profile_selected_index] ) ),
+                    text("Profile: " + ( PROFILE_NAMES[game_selected_index][profile_selected_index] ) ),
                 }),
             })
         ) | flex; }
@@ -149,7 +122,10 @@ int main()
                     Input(&newProfileName, "new profile..."),
                     Button("+", [&] {
                         if (!newProfileName.empty()) {
-                            MOCK_PROFILE[game_selected_index].push_back(newProfileName);
+                            Profile* newProfile = profileManager.createProfile(newProfileName,gameStorage.getGames().at(game_selected_index));
+
+                            PROFILE_NAMES[game_selected_index].push_back(newProfile->getName());
+
                             newProfileName = "";
                         }
                     })

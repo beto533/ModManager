@@ -110,14 +110,14 @@ bool ModManager::updateModMetadata(const string& modId, const ModMetadata& meta)
     return false;
 }
 
-vector<ModSummary> ModManager::loadIndex() {
+vector<Mod> ModManager::loadIndex() {
     auto mods = readAllModsOrEmpty(modsJsonPath);
 
-    vector<ModSummary> out;
+    vector<Mod> out;
     out.reserve(mods.size());
 
     for (const auto& m : mods) {
-        out.push_back(ModSummary{m.id, m.name, m.version, m.author});
+        out.push_back(Mod{m.id, m.name, m.version, m.author});
     }
     return out;
 }
