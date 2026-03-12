@@ -16,37 +16,40 @@ set(RUNTIME_DATA_DIR "${CMAKE_BINARY_DIR}/data")
 file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
 
 enable_testing()
-
+# ------------------------------------------------------------------
 # APP
-add_executable(app.out
-  src/AppTest.cpp
-  src/AppManager.cpp
-  src/GameStorage.cpp
-  src/ModManager.cpp
-  src/ProfileManager.cpp
-)
+# ------------------------------------------------------------------
+# add_executable(app.out
+#   src/AppTest.cpp
+#   src/AppManager.cpp
+#   src/GameStorage.cpp
+#   src/ModManager.cpp
+#   src/ProfileManager.cpp
+# )
 
-target_include_directories(app.out
-  PRIVATE include
-)
+# target_include_directories(app.out
+#   PRIVATE include
+# )
 
-target_compile_definitions(app.out
-  PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}"
-)
+# target_compile_definitions(app.out
+#   PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}"
+# )
 
-target_link_libraries(app.out
-  PRIVATE ftxui::screen
-  PRIVATE ftxui::dom
-  PRIVATE ftxui::component
-  PRIVATE nlohmann_json::nlohmann_json
-)
+# target_link_libraries(app.out
+#   PRIVATE ftxui::screen
+#   PRIVATE ftxui::dom
+#   PRIVATE ftxui::component
+#   PRIVATE nlohmann_json::nlohmann_json
+# )
 
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
-    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-    target_link_libraries(app.out PRIVATE stdc++fs)
-endif()
+# if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+#     CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+#     target_link_libraries(app.out PRIVATE stdc++fs)
+# endif()
 
+# ------------------------------------------------------------------
 # PROFILE TESTS
+# ------------------------------------------------------------------
 add_executable(profile_test.out
   src/ProfileTest.cpp
   src/ProfileManager.cpp
@@ -67,3 +70,28 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
     CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
     target_link_libraries(profile_test.out PRIVATE stdc++fs)
 endif()
+# ------------------------------------------------------------------
+# MOD TEST
+# ------------------------------------------------------------------
+add_executable(mod_test.out
+  src/ModTest.cpp
+  src/ModManager.cpp
+)
+
+target_include_directories(mod_test.out
+  PRIVATE include
+)
+
+target_link_libraries(mod_test.out
+  PRIVATE GTest::gtest
+  PRIVATE GTest::gtest_main
+  PRIVATE GTest::gmock
+  PRIVATE nlohmann_json::nlohmann_json
+)
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(mod_test.out PRIVATE stdc++fs)
+endif()
+# ------------------------------------------------------------------
+# ------------------------------------------------------------------
+# ------------------------------------------------------------------

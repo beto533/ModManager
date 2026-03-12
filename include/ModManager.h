@@ -3,7 +3,16 @@
 
 #include <string>
 #include <vector>
+#include <iostream>
+#include <fstream>
+#include <stdexcept>
+#include <algorithm>
+#include <cctype>
+#include <filesystem>
+
 #include "Mod.h"
+
+using namespace std;
 
 class ModManager {
 public:
