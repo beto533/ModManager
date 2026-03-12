@@ -5,6 +5,8 @@
 #include <string>
 #include "Game.h"
 
+using namespace std;
+
 class GameStorage {
 	public:
 		explicit GameStorage(const string& filename);
