@@ -30,7 +30,7 @@ vector<Profile*> ProfileManager::listProfilesByGameName(string gameName) {
         }
     }
 
-    assert(!listByGame.empty() && "Game doesn't exist in profiles when trying to list profiles by game name");
+    assert(listByGame.empty() && "Game doesn't exist in profiles when trying to list profiles by game name");
 
     return listByGame;
 }
@@ -81,6 +81,20 @@ Profile::Profile(string name, Game game) : profileName(name), gameName(game.name
         start["game"] = game.name;
         file << start.dump(4);
         file.close();
+    } else {
+        ifstream file(jsonName);
+        assert(file.is_open() && "File failed to open when constructing profile.");
+        json data;
+        file >> data;
+        file.close();
+
+        if (data.contains("list")) {
+            for (auto& mod_json : data["list"].items()) {
+                Mod mod;
+                from_json(mod_json.value(), mod);
+                modsList.push_back(mod);
+            }
+        }
     }
 }
 
@@ -154,11 +168,9 @@ void Profile::removeMod(Mod mod) {
     ofile << currentList.dump(4);
     ofile.close();
     
-    for (int i = 0; i < modsList.size(); i++ ) {
-        if (mod.name == modsList.at(i).name) {
-            modsList.erase(modsList.begin() + i);
-        }
-    }
+    modsList.erase(std::remove_if(modsList.begin(), modsList.end(), [&](const Mod& m) {
+        return m.name == mod.name;
+    }), modsList.end());
 }
 
 string Profile::getGameName() {
