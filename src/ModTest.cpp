@@ -205,3 +205,38 @@ TEST_F(ModManagerTest, listModsReturnsMultipleMods) {
 }
 
 // END OF listMods TESTS
+
+// START OF removeMod TESTS
+
+TEST_F(ModManagerTest, removeModSuccess) {
+    ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {"Dependency 1"}};
+
+    manager.addMod(mod);
+    manager.removeMod(mod);
+
+    vector<Mod> mods = manager.listMods();
+
+    EXPECT_EQ(mods.size(), 0);
+}
+
+TEST_F(ModManagerTest, removeModFailModStruct) {
+    ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {}};
+    EXPECT_THROW(manager.removeMod(mod), runtime_error);
+}
+
+TEST_F(ModManagerTest, removeModNoGame) {
+   ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {"Dependency 1"}};
+
+    EXPECT_THROW(manager.removeMod(mod), runtime_error);
+}
+
+// END OF removeMod TESTS
