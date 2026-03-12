@@ -92,3 +92,46 @@ TEST_F(GameStorageTest, RemoveGameNoGame) {
 }
 
 // END OF removeGame TESTS
+
+// START OF getGame TESTS
+
+TEST_F(GameStorageTest, GetGameWorksSameName) {
+    GameStorage storage(testFile);
+    Game game{"Terraria", "1.4"};
+    storage.registerGame(game);
+
+    const Game& found = storage.getGame("Terraria");
+    
+    EXPECT_EQ(found.name, "Terraria");
+    EXPECT_EQ(found.version, "1.4");
+}
+
+TEST_F(GameStorageTest, GetGameWorksLowercaseName) {
+    GameStorage storage(testFile);
+    Game game{"Terraria", "1.4"};
+    storage.registerGame(game);
+
+    const Game& found = storage.getGame("terraria");
+    
+    EXPECT_EQ(found.name, "Terraria");
+    EXPECT_EQ(found.version, "1.4");
+}
+
+TEST_F(GameStorageTest, GetGameWorksUppercaseName) {
+    GameStorage storage(testFile);
+    Game game{"Terraria", "1.4"};
+    storage.registerGame(game);
+
+    const Game& found = storage.getGame("TeRRaRIA");
+    
+    EXPECT_EQ(found.name, "Terraria");
+    EXPECT_EQ(found.version, "1.4");
+}
+
+TEST_F(GameStorageTest, GetGameNoGame) {
+    GameStorage storage(testFile);
+
+    EXPECT_THROW(storage.getGame("terraria"), runtime_error);
+}
+
+// END OF getGame TESTS
