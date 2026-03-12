@@ -41,7 +41,7 @@ int main()
     int profile_selected_index = 0;
     vector<string> games_menu_list;
     vector<string> profiles_menu_list;
-    vector<string>* currentGameProfileList;
+
     // Populate Games, Profiles, Mods
 
     
@@ -66,7 +66,6 @@ int main()
         games_menu_list.push_back(g.name);
         profileManager.createProfile("DogWater", g);
     }
-    currentGameProfileList = &MOCK_PROFILE[0];
     
     int selected_game = 0;
     for (Profile* p : profileManager.listProfiles()) {
@@ -74,14 +73,30 @@ int main()
     }
     // Populate Profile Menus
     vector<Component> profile_menus;
-    for (int i = 0; i < MOCK_PROFILE.size(); i++) {
-        profile_menus.push_back(Radiobox({
-            .entries = MOCK_PROFILE[i],
-            .selected = &profile_selected_index,
-        }));
-    }
-    auto profile_menu_container = Container::Tab(profile_menus, &game_selected_index);
+    // for (int i = 0; i < MOCK_PROFILE.size(); i++) {
+    //     profile_menus.push_back(Radiobox({
+    //         .entries = MOCK_PROFILE[i],
+    //         .selected = &profile_selected_index,
+    //     }));
+    // }
+    // auto profile_menu_container = Container::Tab(profile_menus, &game_selected_index);
 
+    // displayed_profiles = &MOCK_PROFILE[0];
+    // auto profile_menu_container = Radiobox({
+    //     .entries = displayed_profiles,
+    //     .selected = &profile_selected_index
+    // });
+    int last_game_index = -1;
+    // auto profile_menu_container = Renderer([&] {
+
+    //     // if (game_selected_index != last_game_index) {
+    //     //     last_game_index = game_selected_index;
+    //     // }
+    //     return Radiobox({
+    //         &MOCK_PROFILE[game_selected_index], 
+    //         &profile_selected_index
+    //     })->Render();
+    // });
 
     auto info = Renderer([&] {
         return window(
@@ -107,7 +122,7 @@ int main()
         Checkbox("- Mod 3", &bool3), 
         Checkbox("- Mod 4", &bool4), 
     });
-    auto screen = ScreenInteractive::TerminalOutput();;
+    auto screen = ScreenInteractive::TerminalOutput();
 
     auto global = Container::Horizontal({
         Container::Vertical({
@@ -118,16 +133,24 @@ int main()
                     .entries = &games_menu_list,
                     .selected = &game_selected_index,
                     .on_change = [&] {
-                        currentGameProfileList = &MOCK_PROFILE[game_selected_index];
                         profile_selected_index = 0;
-                        screen.PostEvent(Event::Custom);
                     }
                 })
 
             ),
             info,
         }),
-        Window("Profiles", profile_menu_container),
+        // Window("Profiles", profile_menu_container),
+        Renderer([&] {
+            for (int i = 0; i < MOCK_PROFILE.size(); i++) {
+                profile_menus.push_back(Radiobox({
+                    .entries = MOCK_PROFILE[i],
+                    .selected = &profile_selected_index,
+                }));
+            }
+            return Container::Tab(profile_menus, &game_selected_index)->Render();
+            // return profile_menus[0];
+        }) | border | flex,
         Window("Mods List", modslist), 
     });
 
