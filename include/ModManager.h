@@ -31,7 +31,7 @@ private:
 public:
     explicit ModManager(const string& modsJsonPath);
 
-    vector<ModSummary> listMods();                           // + listMods()
+    vector<Mod> listMods();                           // + listMods()
     Mod getMod(const string& modId);                         // + getMod(modId)
     string importMod(const ModSource& modSource);            // + importMod(modSource)
     bool removeMod(const string& modId);                     // + removeMod(modId)

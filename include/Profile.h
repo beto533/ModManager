@@ -18,6 +18,8 @@ class Profile {
         void addMod(Mod newMod); 
         void removeMod(Mod mod);
 
+        vector<Mod> getMods();
+
         string getName();
         string getGameName();
     private:
