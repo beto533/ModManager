@@ -162,3 +162,46 @@ TEST_F(ModManagerTest, addModDuplicateFail) {
 }
 
 // END OF addMod TESTS
+
+// START OF listMods TESTS
+
+TEST_F(ModManagerTest, listModsReturnsEmpty) {
+   ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    vector<Mod> mods = manager.listMods();
+
+    EXPECT_TRUE(mods.empty());
+}
+
+TEST_F(ModManagerTest, listModsReturnsOneMod) {
+   ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {"Depedency 1"}};
+    manager.addMod(mod);
+
+    vector<Mod> mods = manager.listMods();
+
+    EXPECT_EQ(mods.size(), 1);
+    EXPECT_EQ(mods[0].name, "Optifine");
+}
+
+TEST_F(ModManagerTest, listModsReturnsMultipleMods) {
+   ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {"Depedency 1"}};
+    manager.addMod(mod);
+
+    Mod mod2{"BetterTools", "1.0", {"n/a"}};
+    manager.addMod(mod2);
+
+    vector<Mod> mods = manager.listMods();
+
+    EXPECT_EQ(mods.size(), 2);
+    EXPECT_EQ(mods[0].name, "Optifine");
+    EXPECT_EQ(mods[1].name, "BetterTools");
+}
+
+// END OF listMods TESTS
