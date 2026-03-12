@@ -30,7 +30,7 @@ vector<Profile*> ProfileManager::listProfilesByGameName(string gameName) {
         }
     }
 
-    assert(listByGame.empty() && "Game doesn't exist in profiles when trying to list profiles by game name");
+    assert(!listByGame.empty() && "Game doesn't exist in profiles when trying to list profiles by game name");
 
     return listByGame;
 }
