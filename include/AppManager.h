@@ -25,7 +25,7 @@ private:
     bool profileExistsByName(const string& profileName);
 
 public:
-    AppManager(const string& gamesJsonPath, const string& modsJsonPath);
+    AppManager(const string& gamesDB, const string& modsDB);
 
     // Some app actions
     bool deployProfile(const string& profileId); // return success/fail
@@ -33,13 +33,13 @@ public:
     void setActiveProfile(const string& profileId);
 
     // Import mod and enable it
-    string importModAndEnable(const string& profileId, const ModSource& modSource);
+    string importModAndEnable(const string& profileId, const Mod& modSource);
 
     // need a status function and maybe save in log too
 
     // Accessors to pass data to the UI
     vector<Game> listGames() const;
-    vector<ModSummary> listMods();
+    vector<Mod> listMods();
     vector<Profile*> listProfiles();
 };
 

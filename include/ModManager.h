@@ -3,45 +3,31 @@
 
 #include <string>
 #include <vector>
+#include <iostream>
+#include <fstream>
+#include <stdexcept>
+#include <algorithm>
+#include <cctype>
+#include <filesystem>
+
 #include "Mod.h"
 
 using namespace std;
 
-struct ModSummary {
-    string id;
-    string name;
-    string version;
-    string author;
-};
-
-struct ModMetadata {
-    string name;
-    string version;
-    string author;
-};
-
-struct ModSource {
-    Mod mod; // pretend
-};
-
 class ModManager {
-private:
-    string modsJsonPath; /// modsJsonPath : string
-
 public:
-    explicit ModManager(const string& modsJsonPath);
+    ModManager(string globalDB);                                // + ModManager(globalDB)
 
-    vector<Mod> listMods();                           // + listMods()
-    Mod getMod(const string& modId);                         // + getMod(modId)
-    string importMod(const ModSource& modSource);            // + importMod(modSource)
-    bool removeMod(const string& modId);                     // + removeMod(modId)
-    bool updateModMetadata(const string& modId, const ModMetadata& meta); // + updateModMetadata(...)
+    json getGlobalDB();                                         // + getGlobalDB() : json
+    void saveGlobalDB(const json& globalDB);                    // + saveGlobalDB(globalDB)
+    vector<Mod> listMods();                                            // + listMods()
+    void addMod(const Mod& mod);                                // + addMod(mod)
+    void removeMod(const Mod& mod);                             // + removeMod(modId)
+    void changeGame(const string gameName);
 
 private:
-    vector<ModSummary> loadIndex();          // - loadIndex()
-    Mod loadById(const string& modId);       // - loadById(modId)
-    void save(const Mod& mod);                    // - save(mod)
-    bool deleteById(const string& modId);    // - deleteById(modId)
+    string globalDB;                                            // - globalDB : string
+    string game;                                                // - game : string
 };
 
 #endif

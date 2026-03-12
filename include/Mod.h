@@ -2,38 +2,38 @@
 #define MOD_H
 
 #include <string>
-#include <vector>   
+#include <vector>
 #include <nlohmann/json.hpp>
 
 using namespace std;
 using json = nlohmann::json;
 
 struct Mod {
-    string id = "";
-    string name = "MOD_NAME";
-    string version = "1.00";
-    string author = "";
+    string name;
+    string version;
     vector<string> dependencies;
 
     bool isValid() const {
-        return !name.empty() && !version.empty();
+        return !name.empty() && !version.empty() && !dependencies.empty();
+    }
+    
+    bool operator==(const json& other) const {
+        return name == other["name"] && version == other["version"];
     }
 };
 
-inline void to_json(json& j, const Mod& m) {
+inline void to_json(json& j, const Mod& mod) {
     j = json{
-        {"id", m.id},
-        {"name", m.name},
-        {"version", m.version},
-        {"author", m.author}
+        {"name", mod.name},
+        {"version", mod.version},
+        {"dependencies", mod.dependencies}
     };
 };
 
-inline void from_json(const json& j, Mod& m) {
-    j.at("id").get_to(m.id);
-    j.at("name").get_to(m.name);
-    j.at("version").get_to(m.version);
-    j.at("author").get_to(m.author);
+inline void from_json(const json& j, Mod& mod) {
+    j.at("name").get_to(mod.name);
+    j.at("version").get_to(mod.version);
+    j.at("dependencies").get_to(mod.dependencies);
 }
 
 #endif
