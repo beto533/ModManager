@@ -4,7 +4,7 @@
 
 using namespace std;
 
-const string testFile = "./data/games.json";
+const string testFile = "data/games.json";
 
 class GameStorageTest : public ::testing::Test {
     protected:
@@ -135,3 +135,29 @@ TEST_F(GameStorageTest, GetGameNoGame) {
 }
 
 // END OF getGame TESTS
+
+// START OF load/save TEST
+
+TEST_F(GameStorageTest, loadAndSaveSameName) {
+    {
+        GameStorage storage(testFile);
+        Game game{"Terraria", "1.4"};
+        storage.registerGame(game);
+    }
+    
+    GameStorage storage(testFile);
+    EXPECT_TRUE(storage.gameExists("Terraria"));
+}
+
+TEST_F(GameStorageTest, loadAndSaveVariedCaseName) {
+    {
+        GameStorage storage(testFile);
+        Game game{"Terraria", "1.4"};
+        storage.registerGame(game);
+    }
+    
+    GameStorage storage(testFile);
+    EXPECT_TRUE(storage.gameExists("teRrAriA"));
+}
+
+// END OF load/save TEST
