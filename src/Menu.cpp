@@ -11,6 +11,7 @@
 #include "ftxui/component/component_base.hpp"     // for ComponentBase
 #include "ftxui/component/screen_interactive.hpp" // for Component, ScreenInteractive
 #include "ftxui/dom/elements.hpp"                 // for text, Element, operator|, window, flex, vbox
+#include <ftxui/component/loop.hpp>
 
 #include <AppManager.h>
 #include <GameStorage.h>
@@ -73,13 +74,13 @@ int main()
     }
     // Populate Profile Menus
     vector<Component> profile_menus;
-    // for (int i = 0; i < MOCK_PROFILE.size(); i++) {
-    //     profile_menus.push_back(Radiobox({
-    //         .entries = MOCK_PROFILE[i],
-    //         .selected = &profile_selected_index,
-    //     }));
-    // }
-    // auto profile_menu_container = Container::Tab(profile_menus, &game_selected_index);
+    for (int i = 0; i < MOCK_PROFILE.size(); i++) {
+        profile_menus.push_back(Radiobox({
+            .entries = &MOCK_PROFILE[i],
+            .selected = &profile_selected_index,
+        }));
+    }
+    auto profile_menu_container = Container::Tab(profile_menus, &game_selected_index);
 
     // displayed_profiles = &MOCK_PROFILE[0];
     // auto profile_menu_container = Radiobox({
@@ -124,6 +125,7 @@ int main()
     });
     auto screen = ScreenInteractive::TerminalOutput();
 
+    string newProfileName = "";
     auto global = Container::Horizontal({
         Container::Vertical({
             Window(
@@ -134,26 +136,39 @@ int main()
                     .selected = &game_selected_index,
                     .on_change = [&] {
                         profile_selected_index = 0;
+                        screen.PostEvent(Event::Custom);
                     }
                 })
 
             ),
             info,
+
+            Window(
+                "Create Profile", 
+                Container::Vertical({
+                    Input(&newProfileName, "new profile..."),
+                    Button("+", [&] {
+                        if (!newProfileName.empty()) {
+                            MOCK_PROFILE[game_selected_index].push_back(newProfileName);
+                            newProfileName = "";
+                        }
+                    })
+                })
+            ),
         }),
-        // Window("Profiles", profile_menu_container),
-        Renderer([&] {
-            for (int i = 0; i < MOCK_PROFILE.size(); i++) {
-                profile_menus.push_back(Radiobox({
-                    .entries = MOCK_PROFILE[i],
-                    .selected = &profile_selected_index,
-                }));
-            }
-            return Container::Tab(profile_menus, &game_selected_index)->Render();
-            // return profile_menus[0];
-        }) | border | flex,
+
+        profile_menu_container | border | flex,
         Window("Mods List", modslist), 
     });
 
     screen.Loop(global);
+    // Loop loop(&screen, global);
+    // while(!loop.HasQuitted()) {
+    //     // Request a new frame to be drawn.
+    //     screen.RequestAnimationFrame();
+
+    //     // Execute events, and draw the next frame.
+    //     loop.RunOnce();
+    // }
     return EXIT_SUCCESS;
 }
