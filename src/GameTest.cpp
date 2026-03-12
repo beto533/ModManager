@@ -59,6 +59,36 @@ TEST_F(GameStorageTest, DuplicateRegisterGameLOWERCASE) {
 
 // START OF removeGame TESTS
 
+TEST_F(GameStorageTest, RemoveGameWorksExactName) {
+    GameStorage storage(testFile);
+    Game game{"Minecraft", "1.20"};
+    storage.registerGame(game);
 
+    storage.removeGame("Minecraft");
+    EXPECT_FALSE(storage.gameExists("Minecraft"));
+}
+
+TEST_F(GameStorageTest, RemoveGameWorksLowercaseName) {
+    GameStorage storage(testFile);
+    Game game{"Minecraft", "1.20"};
+    storage.registerGame(game);
+
+    storage.removeGame("minecraft");
+    EXPECT_FALSE(storage.gameExists("Minecraft"));
+}
+
+TEST_F(GameStorageTest, RemoveGameWorksUppercaseName) {
+    GameStorage storage(testFile);
+    Game game{"Minecraft", "1.20"};
+    storage.registerGame(game);
+
+    storage.removeGame("MINECRAFT");
+    EXPECT_FALSE(storage.gameExists("Minecraft"));
+}
+
+TEST_F(GameStorageTest, RemoveGameNoGame) {
+    GameStorage storage(testFile);
+    EXPECT_THROW(storage.removeGame("Minecraft"), runtime_error);
+}
 
 // END OF removeGame TESTS
