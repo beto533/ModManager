@@ -9,13 +9,21 @@
 ModManager::ModManager(string globalDB, string game) {
     this->globalDB = globalDB;
     this->game = game;
+
+    std::ifstream globalDBFile(this->globalDB);
+
+    if (!globalDBFile.is_open()) {
+        throw std::runtime_error("Error: Could not open the global database file.");
+    }
+
+    globalDBFile.close();
 }
 
 json ModManager::getGlobalDB() {
     std::ifstream globalDBFile(this->globalDB);
 
     if (!globalDBFile.is_open()) {
-        std::cerr << "Error: Could not open the global database file." << std::endl;
+        throw std::runtime_error("Error: Could not open the global database file.");
     }
 
     json globalDB;
@@ -29,8 +37,7 @@ void ModManager::saveGlobalDB(const json& globalDB) {
     std::ofstream globalDBFile(this->globalDB);
 
     if (!globalDBFile.is_open()) {
-        std::cerr << "Error: Could not open the global database file for writing." << std::endl;
-        return;
+        throw std::runtime_error("Error: Could not open the global database file for writing.");
     }
 
     globalDBFile << globalDB.dump(4);
@@ -59,22 +66,33 @@ void ModManager::listMods() {
 void ModManager::addMod(const Mod& mod) {
     if (!mod.isValid()) {
         throw runtime_error("Invalid mod data"); 
+    }    
+
+    json globalDB = getGlobalDB();
+
+    cout << globalDB.dump(4) << endl;
+
+    if (!globalDB.contains(this->game)) {
+        globalDB[this->game] = json::array();
     }
 
-    json& game = getGlobalDB()[this->game];
+
+    cout << globalDB.dump(4) << endl;
+
+    json& game = globalDB[this->game];
 
     json modJson;
     to_json(modJson, mod);
 
     for (const auto& existingMod : game) {
-        if (existingMod == modJson) {
+        if (mod == existingMod) {
             throw std::runtime_error("Mod already exists in list");
         }
     }
 
     game.push_back(modJson);
 
-    saveGlobalDB(game);
+    saveGlobalDB(globalDB);
 }
 
 void ModManager::removeMod(const Mod& mod) {
@@ -82,20 +100,22 @@ void ModManager::removeMod(const Mod& mod) {
         throw runtime_error("Invalid mod data");
     }
 
-    json& game = getGlobalDB()[this->game];
+    json globalDB = getGlobalDB();
+    json& game = globalDB[this->game];
+
+    if (!globalDB.contains(this->game)) {
+        throw std::runtime_error("Game not found in global database");
+    }
 
     json modJson;
     to_json(modJson, mod);
 
-    for (const auto& existingMod : game) {
-        if (existingMod != modJson) {
-            throw std::runtime_error("Mod not found in list");
-        }
-    }
+    bool modFound = false;
 
     for (auto mod = game.begin(); mod != game.end();) {
         if (*mod == modJson) {
             mod = game.erase(mod);
+            modFound = true;
         }
         
         else {
@@ -103,7 +123,11 @@ void ModManager::removeMod(const Mod& mod) {
         }
     }
 
-    saveGlobalDB(game);
+    if (!modFound) {
+        throw std::runtime_error("Mod not found in list");
+    }
+
+    saveGlobalDB(globalDB);
 }
 
 int main() {
@@ -111,7 +135,7 @@ int main() {
 
     ModManager manager("testGlobalDB.json", "TestGame");
 
-    json initialDB;
+    json initialDB = manager.getGlobalDB();
     initialDB["TestGame"] = json::array();
     manager.saveGlobalDB(initialDB);
 
