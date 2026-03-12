@@ -8,6 +8,8 @@ Makefile
 
 _deps/
 build/
+external/
+lib/
 
 ./.vscode
 data

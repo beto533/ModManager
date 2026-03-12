@@ -120,8 +120,6 @@ void Profile::addMod(Mod newMod) {
     modsList.push_back(newMod);
 }
 
-
-
 void Profile::removeMod(Mod mod) {
     fstream ifile(jsonName);
     assert(ifile.is_open() && "Output File failed to open when removing mod."); 

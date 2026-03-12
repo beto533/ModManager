@@ -1,170 +1,216 @@
 #include "ModManager.h"
 
+#include <iostream>
 #include <fstream>
 #include <stdexcept>
 #include <algorithm>
 #include <cctype>
 
-using namespace std;
-using json = nlohmann::json;
+ModManager::ModManager(string globalDB, string game) {
+    this->globalDB = globalDB;
+    this->game = game;
 
-static vector<Mod> readAllModsOrEmpty(const string& path) {
-    ifstream in(path);
-    if (!in.is_open()) {
-        return {}; // missing file => empty storage
+    std::ifstream globalDBFile(this->globalDB);
+
+    if (!globalDBFile.is_open()) {
+        throw std::runtime_error("Error: Could not open the global database file.");
     }
 
-    json j;
-    in >> j;
+    globalDBFile.close();
+}
 
-    if (!j.is_array()) {
-        throw runtime_error("mods.json must be a JSON array");
+json ModManager::getGlobalDB() {
+    std::ifstream globalDBFile(this->globalDB);
+
+    if (!globalDBFile.is_open()) {
+        throw std::runtime_error("Error: Could not open the global database file.");
     }
 
-    // Extra fields in JSON objects are ignored by from_json(Mod&).
-    return j.get<vector<Mod>>();
+    json globalDB;
+    globalDBFile >> globalDB;
+    globalDBFile.close();
+
+    return globalDB;
 }
 
-static void writeAllMods(const string& path, const vector<Mod>& mods) {
-    ofstream out(path);
-    if (!out.is_open()) {
-        throw runtime_error("Failed to open mods file for writing: " + path);
-    }
-    json j = mods;
-    out << j.dump(4);
-}
+void ModManager::saveGlobalDB(const json& globalDB) {
+    std::ofstream globalDBFile(this->globalDB);
 
-static string normalizeId(const string& s) {
-    string out;
-    out.reserve(s.size());
-
-    for (unsigned char c : s) {
-        if (isalnum(c)) out.push_back((char)tolower(c));
-        else if (c == ' ' || c == '-' || c == '_' || c == '.') out.push_back('-');
+    if (!globalDBFile.is_open()) {
+        throw std::runtime_error("Error: Could not open the global database file for writing.");
     }
 
-    // collapse
-    out.erase(unique(out.begin(), out.end(),
-                          [](char a, char b){ return a == '-' && b == '-'; }),
-              out.end());
-
-    // trim
-    while (!out.empty() && out.front() == '-') out.erase(out.begin());
-    while (!out.empty() && out.back() == '-') out.pop_back();
-
-    return out;
+    globalDBFile << globalDB.dump(4);
+    globalDBFile.close();
 }
 
-static string makeIdFrom(const Mod& m) {
-    // name-version-author
-    return normalizeId(m.name + "-" + m.version + "-" + m.author);
-}
+void ModManager::listMods() {
+    json globalDB = getGlobalDB();
 
-ModManager::ModManager(const string& modsJsonPath_)
-    : modsJsonPath(modsJsonPath_) {}
+    cout << this->game << " Mods List:" << endl;
+    cout << "-----------------" << endl;
 
-vector<ModSummary> ModManager::listMods() {
-    return loadIndex();
-}
+    for (const auto& mod : globalDB[this->game]) {
+        cout << "Name: " << mod["name"] << endl;
+        cout << "Version: " << mod["version"] << endl;
+        cout << "Dependencies: ";
 
-Mod ModManager::getMod(const string& modId) {
-    return loadById(modId);
-}
+        for (const auto& dependencies : mod["dependencies"]) {
+            cout << dependencies << " ";
+        }
 
-string ModManager::importMod(const ModSource& modSource) {
-    Mod mod = modSource.mod;
-
-    if (mod.id.empty()) {
-        mod.id = makeIdFrom(mod);
+        cout << endl << "-----------------" << endl;
     }
+}
+
+void ModManager::addMod(const Mod& mod) {
     if (!mod.isValid()) {
-        throw runtime_error("Mod missing required fields (id/name/version/author)");
+        throw runtime_error("Invalid mod data"); 
+    }    
+
+    json globalDB = getGlobalDB();
+
+    cout << globalDB.dump(4) << endl;
+
+    if (!globalDB.contains(this->game)) {
+        globalDB[this->game] = json::array();
     }
 
-    // Upsert into JSON storage
-    save(mod);
-    return mod.id;
-}
 
-bool ModManager::removeMod(const string& modId) {
-    return deleteById(modId);
-}
+    cout << globalDB.dump(4) << endl;
 
-bool ModManager::updateModMetadata(const string& modId, const ModMetadata& meta) {
-    auto mods = readAllModsOrEmpty(modsJsonPath);
+    json& game = globalDB[this->game];
 
-    for (auto& m : mods) {
-        if (m.id == modId) {
-            m.name = meta.name;
-            m.version = meta.version;
-            m.author = meta.author;
+    json modJson;
+    to_json(modJson, mod);
 
-            if (!m.isValid()) {
-                throw runtime_error("Updated metadata becomes invalid");
-            }
-
-            writeAllMods(modsJsonPath, mods);
-            return true;
-        }
-    }
-    return false;
-}
-
-vector<ModSummary> ModManager::loadIndex() {
-    auto mods = readAllModsOrEmpty(modsJsonPath);
-
-    vector<ModSummary> out;
-    out.reserve(mods.size());
-
-    for (const auto& m : mods) {
-        out.push_back(ModSummary{m.id, m.name, m.version, m.author});
-    }
-    return out;
-}
-
-Mod ModManager::loadById(const string& modId) {
-    auto mods = readAllModsOrEmpty(modsJsonPath);
-
-    for (const auto& m : mods) {
-        if (m.id == modId) return m;
-    }
-    throw runtime_error("Mod not found: " + modId);
-}
-
-void ModManager::save(const Mod& mod) {
-    auto mods = readAllModsOrEmpty(modsJsonPath);
-
-    // Upsert by id
-    for (auto& m : mods) {
-        if (m.id == mod.id) {
-            m = mod;
-            writeAllMods(modsJsonPath, mods);
-            return;
+    for (const auto& existingMod : game) {
+        if (mod == existingMod) {
+            throw std::runtime_error("Mod already exists in list");
         }
     }
 
-    // Optiona
-    for (const auto& m : mods) {
-        if (m.name == mod.name && m.version == mod.version && m.author == mod.author) {
-            throw runtime_error("Mod already exists with same name/version/author");
+    game.push_back(modJson);
+
+    saveGlobalDB(globalDB);
+}
+
+void ModManager::removeMod(const Mod& mod) {
+    if (!mod.isValid()) {
+        throw runtime_error("Invalid mod data");
+    }
+
+    json globalDB = getGlobalDB();
+    json& game = globalDB[this->game];
+
+    if (!globalDB.contains(this->game)) {
+        throw std::runtime_error("Game not found in global database");
+    }
+
+    json modJson;
+    to_json(modJson, mod);
+
+    bool modFound = false;
+
+    for (auto mod = game.begin(); mod != game.end();) {
+        if (*mod == modJson) {
+            mod = game.erase(mod);
+            modFound = true;
+        }
+        
+        else {
+            ++mod;
         }
     }
 
-    mods.push_back(mod);
-    writeAllMods(modsJsonPath, mods);
+    if (!modFound) {
+        throw std::runtime_error("Mod not found in list");
+    }
+
+    saveGlobalDB(globalDB);
 }
 
-bool ModManager::deleteById(const string& modId) {
-    auto mods = readAllModsOrEmpty(modsJsonPath);
+int main() {
+    cout << "Running ModManager tests..." << endl;
 
-    const size_t oldSize = mods.size();
+    ModManager manager("testGlobalDB.json", "TestGame");
 
-    mods.erase(remove_if(mods.begin(), mods.end(),
-                              [&](const Mod& m){ return m.id == modId; }),
-               mods.end());
+    json initialDB = manager.getGlobalDB();
+    initialDB["TestGame"] = json::array();
+    manager.saveGlobalDB(initialDB);
 
-    if (mods.size() == oldSize) return false;
+    // Test 1: Add a new valid mod
+    Mod mod1({"Test Mod", "1.0.0", {"Dependency1", "Dependency2"}});
 
-    writeAllMods(modsJsonPath, mods);
-    return true;
+    try {
+        manager.addMod(mod1);
+        cout << "Test 1 Passed: Added Test Mod successfully" << endl;
+    }
+    
+    catch (const exception& e) {
+        cout << "Test 1 Failed: " << e.what() << endl;
+    }
+
+    // Test 2: Add the same mod again (should fail)
+    try {
+        manager.addMod(mod1);
+        cout << "Test 2 Failed: Duplicate mod added!" << endl;
+    }
+    
+    catch (const exception& e) {
+        cout << "Test 2 Passed: " << e.what() << endl;
+    }
+
+    // Test 3: Add another mod
+    Mod mod2({"New Mod", "1.1.0", {"Dependency3"}});
+
+    try {
+        manager.addMod(mod2);
+        cout << "Test 3 Passed: Added New Mod successfully" << endl;
+    }
+    
+    catch (const exception& e) {
+        cout << "Test 3 Failed: " << e.what() << endl;
+    }
+
+    // Test 4: List mods
+    cout << "\nListing all mods after addition:" << endl;
+    manager.listMods();
+
+    // Test 5: Remove a mod
+    try {
+        manager.removeMod(mod1);
+        cout << "Test 5 Passed: Removed Test Mod successfully" << endl;
+    }
+    
+    catch (const exception& e) {
+        cout << "Test 5 Failed: " << e.what() << endl;
+    }
+
+    // Test 6: Remove a non-existent mod (should fail)
+    try {
+        manager.removeMod(mod1);
+        cout << "Test 6 Failed: Removed a non-existent mod!" << endl;
+    }
+    
+    catch (const exception& e) {
+        cout << "Test 6 Passed: " << e.what() << endl;
+    }
+
+    // Test 7: List mods after removal
+    cout << "\nListing all mods after removal:" << endl;
+    manager.listMods();
+
+    // Test 8: Add an invalid mod (empty version, should throw)
+    try {
+        Mod invalidMod({"Invalid Mod", "", {}});
+        manager.addMod(invalidMod);
+        cout << "Test 8 Failed: Added invalid mod!" << endl;
+    }
+    
+    catch (const exception& e) {
+        cout << "Test 8 Passed: " << e.what() << endl;
+    }
+
+    return 0;
 }
