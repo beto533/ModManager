@@ -149,7 +149,7 @@ TEST_F(ModManagerTest, addModFailModStruct) {
 }
 
 TEST_F(ModManagerTest, addModDuplicateFail) {
-   ModManager manager(testFile);
+    ModManager manager(testFile);
     manager.changeGame("Minecraft");
 
     Mod mod{"Optifine", "1.0", {"Dependency 1"}};
@@ -166,7 +166,7 @@ TEST_F(ModManagerTest, addModDuplicateFail) {
 // START OF listMods TESTS
 
 TEST_F(ModManagerTest, listModsReturnsEmpty) {
-   ModManager manager(testFile);
+    ModManager manager(testFile);
     manager.changeGame("Minecraft");
 
     vector<Mod> mods = manager.listMods();
@@ -175,7 +175,7 @@ TEST_F(ModManagerTest, listModsReturnsEmpty) {
 }
 
 TEST_F(ModManagerTest, listModsReturnsOneMod) {
-   ModManager manager(testFile);
+    ModManager manager(testFile);
     manager.changeGame("Minecraft");
 
     Mod mod{"Optifine", "1.0", {"Depedency 1"}};
@@ -188,7 +188,7 @@ TEST_F(ModManagerTest, listModsReturnsOneMod) {
 }
 
 TEST_F(ModManagerTest, listModsReturnsMultipleMods) {
-   ModManager manager(testFile);
+    ModManager manager(testFile);
     manager.changeGame("Minecraft");
 
     Mod mod{"Optifine", "1.0", {"Depedency 1"}};
@@ -231,7 +231,7 @@ TEST_F(ModManagerTest, removeModFailModStruct) {
 }
 
 TEST_F(ModManagerTest, removeModNoGame) {
-   ModManager manager(testFile);
+    ModManager manager(testFile);
     manager.changeGame("Minecraft");
 
     Mod mod{"Optifine", "1.0", {"Dependency 1"}};
@@ -240,3 +240,42 @@ TEST_F(ModManagerTest, removeModNoGame) {
 }
 
 // END OF removeMod TESTS
+
+// START OF changeGame TESTS
+
+TEST_F(ModManagerTest, changeGameCreatesSeparateModLists) {
+    ModManager manager(testFile);
+
+    manager.changeGame("Minecraft");
+    Mod mod{"Optifine", "1.0", {"Dependency 1"}};
+
+    manager.addMod(mod);
+
+    vector<Mod> minecraftMods = manager.listMods();
+
+    manager.changeGame("Terraria");
+
+    vector<Mod> terrariaMods = manager.listMods();
+
+    EXPECT_EQ(minecraftMods.size(), 1);
+    EXPECT_EQ(terrariaMods.size(), 0);
+}
+
+TEST_F(ModManagerTest, databaseFilePersists) {
+    {
+        ModManager manager(testFile);
+        manager.changeGame("Minecraft");
+
+        Mod mod{"Optifine", "1.0", {"Dependency 1"}};
+        manager.addMod(mod);
+    }
+    
+    ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+    vector<Mod> mods = manager.listMods();
+
+    EXPECT_EQ(mods.size(), 1);
+    EXPECT_EQ(mods[0].name, "Optifine");
+}
+
+// END OF changeGame TESTS
