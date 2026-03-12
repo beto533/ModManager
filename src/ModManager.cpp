@@ -1,8 +1,7 @@
 #include "ModManager.h"
 
-ModManager::ModManager(string globalDB, string game) {
+ModManager::ModManager(string globalDB) {
     this->globalDB = globalDB;
-    this->game = game;
 
     if (!(filesystem::exists(this->globalDB))) {
         ofstream globalDBFile(this->globalDB);
@@ -43,23 +42,28 @@ void ModManager::saveGlobalDB(const json& globalDB) {
     globalDBFile.close();
 }
 
-void ModManager::listMods() {
+vector<Mod> ModManager::listMods() {
     json globalDB = getGlobalDB();
 
-    cout << this->game << " Mods List:" << endl;
-    cout << "-----------------" << endl;
-
+    // cout << this->game << " Mods List:" << endl;
+    // cout << "-----------------" << endl;
+    vector<Mod> modsList;
     for (const auto& mod : globalDB[this->game]) {
-        cout << "Name: " << mod["name"] << endl;
-        cout << "Version: " << mod["version"] << endl;
-        cout << "Dependencies: ";
+        // cout << "Name: " << mod["name"] << endl;
+        // cout << "Version: " << mod["version"] << endl;
+        // cout << "Dependencies: ";
 
-        for (const auto& dependencies : mod["dependencies"]) {
-            cout << dependencies << " ";
-        }
+        // for (const auto& dependencies : mod["dependencies"]) {
+        //     cout << dependencies << " ";
+        // }
 
-        cout << endl << "-----------------" << endl;
+        // cout << endl << "-----------------" << endl;
+
+        modsList.push_back(mod);
+
     }
+
+    return modsList;
 }
 
 void ModManager::addMod(const Mod& mod) {
@@ -129,3 +133,6 @@ void ModManager::removeMod(const Mod& mod) {
     saveGlobalDB(globalDB);
 }
 
+void ModManager::changeGame(const string gameName) {
+    this->game = gameName;
+}

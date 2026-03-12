@@ -16,13 +16,14 @@ using namespace std;
 
 class ModManager {
 public:
-    ModManager(string globalDB, string game);                   // + ModManager(globalDB, game)
+    ModManager(string globalDB);                                // + ModManager(globalDB)
 
     json getGlobalDB();                                         // + getGlobalDB() : json
     void saveGlobalDB(const json& globalDB);                    // + saveGlobalDB(globalDB)
-    void listMods();                                            // + listMods()
+    vector<Mod> listMods();                                            // + listMods()
     void addMod(const Mod& mod);                                // + addMod(mod)
     void removeMod(const Mod& mod);                             // + removeMod(modId)
+    void changeGame(const string gameName);
 
 private:
     string globalDB;                                            // - globalDB : string

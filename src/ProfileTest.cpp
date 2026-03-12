@@ -1,5 +1,6 @@
 #include "ProfileManager.h"
 #include "Profile.h"
+#include <gtest/gtest.h>
 
 int main() {
     int p;

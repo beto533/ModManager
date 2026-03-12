@@ -3,7 +3,8 @@
 int main() {
     cout << "Running ModManager tests..." << endl;
 
-    ModManager manager("data/GlobalDB.json", "TestGame");
+    ModManager manager("data/GlobalDB.json");
+    manager.changeGame("TestGame");
 
     json initialDB = manager.getGlobalDB();
     initialDB["TestGame"] = json::array();

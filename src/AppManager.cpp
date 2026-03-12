@@ -1,12 +1,12 @@
-#include "AppManager.h"
+#include <AppManager.h>
 #include <stdexcept>
 
 using namespace std;
 
 // constructor
-AppManager::AppManager(const string& gamesJsonPath, const string& modsJsonPath)
-    : modManager(modsJsonPath),
-      gameStorage(gamesJsonPath),
+AppManager::AppManager(const string& gamesDB, const string& modsDB)
+    : modManager(modsDB),
+      gameStorage(gamesDB),
       profileManager(),
       activeGameName(""),
       activeProfileName("") {}
@@ -49,6 +49,7 @@ void AppManager::setActiveGame(const string& gameId) {
         throw runtime_error("Game not found: " + gameId);
     }
     activeGameName = gameId;
+    modManager.changeGame(gameId);
 }
 
 // Profile
@@ -67,14 +68,12 @@ void AppManager::setActiveProfile(const string& profileId) {
 }
 
 // review and compare with modmanager function
-string AppManager::importModAndEnable(const string& profileId, const ModSource& modSource) {
+string AppManager::importModAndEnable(const string& profileId, const Mod& modSource) {
     setActiveProfile(profileId);
 
-    string modId = modManager.importMod(modSource);
-    Mod fullMod = modManager.getMod(modId);
-    profileManager.addMod(fullMod);
+    profileManager.addMod(modSource); 
 
-    return modId;
+    return modSource.name;
 }
 
 // UI functions will pass all the necessary data to the terminal GUI
@@ -82,7 +81,7 @@ vector<Game> AppManager::listGames() const {
     return gameStorage.getGames();
 }
 
-vector<ModSummary> AppManager::listMods() {
+vector<Mod> AppManager::listMods() {
     return modManager.listMods();
 }
 
