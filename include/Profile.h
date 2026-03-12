@@ -19,10 +19,11 @@ class Profile {
         void removeMod(Mod mod);
 
         string getName();
-        
+        string getGameName();
     private:
         string profileName;
         string jsonName;
+        string gameName;
 
         vector<Mod> modsList;
         

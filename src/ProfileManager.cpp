@@ -9,14 +9,30 @@ ProfileManager::~ProfileManager() {
     // TODO:
 }
 
-void ProfileManager::createProfile(string name, Game game) {
+Profile* ProfileManager::createProfile(string name, Game game) {
     Profile *newProfile = new Profile(name, game);
     profileList.push_back(newProfile);
     currentProfile = newProfile;
+
+    return newProfile;
 }
 
 vector<Profile*> ProfileManager::listProfiles() {
     return profileList;
+}
+
+vector<Profile*> ProfileManager::listProfilesByGameName(string gameName) {
+    vector<Profile*> listByGame;
+
+    for (Profile* p : profileList) {
+        if (p->getGameName() == gameName) {
+            listByGame.push_back(p);
+        }
+    }
+
+    assert(!listByGame.empty() && "Game doesn't exist in profiles when trying to list profiles by game name");
+
+    return listByGame;
 }
 
 void ProfileManager::switchProfile(Profile *other) {
@@ -53,8 +69,8 @@ void ProfileManager::removeMod(Mod mod) {
     PROFILE 
 */
 
-Profile::Profile(string name, Game game) : profileName(name) {
-    jsonName = "data/mods_" + name + ".json"; 
+Profile::Profile(string name, Game game) : profileName(name), gameName(game.name) {
+    jsonName = "data/" + gameName + "::" + name + ".json"; 
 
     if (!(filesystem::exists(jsonName))) {
         ofstream file(jsonName);
@@ -143,6 +159,10 @@ void Profile::removeMod(Mod mod) {
             modsList.erase(modsList.begin() + i);
         }
     }
+}
+
+string Profile::getGameName() {
+    return gameName;
 }
 
 // int main() {

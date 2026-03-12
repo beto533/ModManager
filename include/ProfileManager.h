@@ -23,8 +23,9 @@ class ProfileManager {
         ProfileManager& operator=(const ProfileManager& other) = delete;
 
         vector<Profile*> listProfiles();
+        vector<Profile*> listProfilesByGameName(string gameName);
 
-        void createProfile(string name, Game game);
+        Profile* createProfile(string name, Game game);
         void switchProfile(Profile *other);
         void deleteProfile();
 
