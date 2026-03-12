@@ -1,6 +1,9 @@
-#include <ModManager.h>
+#include "gtest/gtest.h"
+#include "ModManager.h"
 
-int main() {
+using namespace std;
+
+/*int main() {
     cout << "Running ModManager tests..." << endl;
 
     ModManager manager("data/GlobalDB.json");
@@ -84,4 +87,78 @@ int main() {
     }
 
     return 0;
+}*/
+
+const string testFile = "data/test_mods.json";
+
+class ModManagerTest : public ::testing::Test {
+    protected:
+        void SetUp() override {
+            filesystem::remove(testFile);
+        }
+
+        void TearDown() override {
+            filesystem::remove(testFile);
+        }
+};
+
+// START OF constructor TEST
+
+TEST_F(ModManagerTest, ConstructorCreatesDBFile) {
+    ModManager manager(testFile);
+
+    EXPECT_TRUE(filesystem::exists(testFile));
 }
+
+// END OF constructor TEST
+
+// START OF getGlobalDB TESTS
+
+TEST_F(ModManagerTest, getGlobalDBReturnsEmptyFirst) {
+    ModManager manager(testFile);
+
+    json database = manager.getGlobalDB();
+
+    EXPECT_TRUE(database.empty());
+}
+
+// END OF getGlobalDB TESTS
+
+// START OF addMod TESTS
+
+TEST_F(ModManagerTest, addModSuccess) {
+    ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {"Dependency 1"}};
+
+    manager.addMod(mod);
+
+    json database = manager.getGlobalDB();
+
+    EXPECT_TRUE(database.contains("Minecraft"));
+    EXPECT_EQ(database["Minecraft"].size(), 1);
+}
+
+TEST_F(ModManagerTest, addModFailModStruct) {
+    ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {}};
+    EXPECT_THROW(manager.addMod(mod), runtime_error);
+}
+
+TEST_F(ModManagerTest, addModDuplicateFail) {
+   ModManager manager(testFile);
+    manager.changeGame("Minecraft");
+
+    Mod mod{"Optifine", "1.0", {"Dependency 1"}};
+
+    manager.addMod(mod);
+
+    Mod mod2{"Optifine", "1.0", {"Dependency 1"}};
+
+    EXPECT_THROW(manager.addMod(mod2), runtime_error);
+}
+
+// END OF addMod TESTS
