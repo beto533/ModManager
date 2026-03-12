@@ -2,8 +2,17 @@
 #include <fstream>
 #include <stdexcept>
 #include <iostream>
+#include <cctype>
 
 using namespace std;
+
+string toLower(const string& gamename) {
+    string result = gamename;
+    for (char& c : result) {
+        c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+    }
+    return result;
+}
 
 GameStorage::GameStorage(const string& filename) : filename_(filename) {
     load(); //load games json file at startup
@@ -49,7 +58,7 @@ void GameStorage::removeGame(const string& gameName) {
     bool found = false;
 
     for (int i = 0; i < games_.size(); ++i) {
-        if (games_[i].name == gameName) {
+        if (toLower(games_[i].name) == toLower(gameName)) {
             games_.erase(games_.begin() + i);
             found = true;
             break;
@@ -80,7 +89,7 @@ void GameStorage::printGames() const {
 
 const Game& GameStorage::getGame(const string& name) const {
     for (const auto& game: games_) {
-        if (game.name == name) {
+        if (toLower(game.name) == toLower(name)) {
             return game;
         }
     }
@@ -89,7 +98,7 @@ const Game& GameStorage::getGame(const string& name) const {
 
 bool GameStorage::gameExists(const string& name) const {
     for (const auto& game : games_) {
-        if (game.name == name) {
+        if (toLower(game.name) == toLower(name)) {
             return true;
         }
     }
