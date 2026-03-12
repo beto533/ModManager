@@ -93,5 +93,24 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
     target_link_libraries(mod_test.out PRIVATE stdc++fs)
 endif()
 # ------------------------------------------------------------------
+# GAME TEST
 # ------------------------------------------------------------------
-# ------------------------------------------------------------------
+add_executable(game_test.out
+  src/GameStorage.cpp
+  src/GameTest.cpp
+)
+
+target_include_directories(game_test.out
+  PRIVATE include
+)
+
+target_link_libraries(game_test.out
+  PRIVATE GTest::gtest
+  PRIVATE GTest::gtest_main
+  PRIVATE GTest::gmock
+  PRIVATE nlohmann_json::nlohmann_json
+)
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(game_test.out PRIVATE stdc++fs)
+endif()
