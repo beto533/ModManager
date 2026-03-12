@@ -7,15 +7,17 @@
 
 class ModManager {
 public:
-    ModManager(vector<Mod> modsList, string modsFilePath);      // + ModManager(mod, modsFilePath)
+    ModManager(string globalDB, string game);                   // + ModManager(globalDB, game)
 
+    json getGlobalDB();                                         // + getGlobalDB() : json
+    void saveGlobalDB(const json& globalDB);                    // + saveGlobalDB(globalDB)
     void listMods();                                            // + listMods()
     void addMod(const Mod& mod);                                // + addMod(mod)
     void removeMod(const Mod& mod);                             // + removeMod(modId)
 
 private:
-    vector<Mod> modsList;                                       // - modsList : vector<Mod>
-    string modsFilePath;                                        // - modsFilePath : string
+    string globalDB;                                            // - globalDB : string
+    string game;                                                // - game : string
 };
 
 #endif
