@@ -1,37 +1,156 @@
-#include "ProfileManager.h"
+#include "gtest/gtest.h"
 #include "Profile.h"
-#include <gtest/gtest.h>
+#include <filesystem>
 
-int main() {
-    // int p;
+using namespace std;
 
-    // Game Minecraft;
-    // Minecraft.name = "Minecraft";
-    // Minecraft.version = "1.00";
+class ProfileTest : public ::testing::Test {
+    protected:
+        string testDir = "data/profiles/";
 
-    // ProfileManager PM;
+        void SetUp() override {
+            filesystem::create_directories(testDir);
+        }
 
-    // PM.createProfile("Minecraft Cool Mods", Minecraft);
-    // PM.createProfile("Minecraft Cooler Mods", Minecraft); 
-    // PM.createProfile("Minecraft Bestest Mods", Minecraft); 
-    
-    // vector<Profile*> list = PM.listProfiles(); 
-    // for (Profile* profile : list) {
-    //     cout << ": " << profile->getName() << endl;
-    // } 
+        void TearDown() override {
+            filesystem::remove_all("data");
+        }
+};
 
-    // PM.switchProfile(list.at(0));
-    // PM.deleteProfile();
-    
-    // vector<Profile*> list2 = PM.listProfiles(); 
-    // for (Profile* profile : list2) {
-    //     cout << ":: " << profile->getName() << endl;
-    // } 
+// START OF constructor TESTS
 
-    // Mod m1;
-    // m1.name = "Fire and Movement";
+TEST_F(ProfileTest, ProfileCreatesFile) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("TestProfile", game);
 
+    string expectedFile = "data/profiles/Minecraft::TestProfile.json";
 
-
-    return 0;
+    EXPECT_TRUE(filesystem::exists(expectedFile));
 }
+
+// TEST_F(ProfileTest, ProfileUsesExistingFile) {
+//     Game game{"Minecraft", "1.20"};
+
+//     {
+//         Profile profile("TestProfile", game);
+//         Mod mod{"Optifine", "1.0", {"Forge"}};
+//         profile.addMod(mod);
+//     }
+    
+//     Profile profile("TestProfile", game);
+//     vector<Mod> mods = profile.getMods();
+
+//     EXPECT_EQ(mods.size(), 1);
+//     EXPECT_EQ(mods[0].name, "Optifine");
+// }
+
+// END OF constructor TESTS
+
+// START OF getName TEST
+
+TEST_F(ProfileTest, getNameWorks) {
+    Game game{"Skyrim", "1.0"};
+    
+    Profile profile("ProfileTest", game);
+    Profile profile2("ProfileTest100", game);
+    Profile profile3("Profile", game);
+    Profile profile4("proFile", game);
+
+    EXPECT_EQ(profile.getName(), "ProfileTest");
+    EXPECT_EQ(profile2.getName(), "ProfileTest100");
+    EXPECT_EQ(profile3.getName(), "Profile");
+    EXPECT_EQ(profile4.getName(), "proFile");
+}
+
+// END OF getGame TEST
+
+// START OF addMod TESTS
+
+TEST_F(ProfileTest, addModToProfile) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+
+    profile.addMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 1);
+    EXPECT_EQ(mods[0].name, "Optifine");
+}
+
+TEST_F(ProfileTest, addModToProfileMultiple) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+    Mod mod2{"BetterTools", "2.0", {"Forge"}};
+
+    profile.addMod(mod);
+    profile.addMod(mod2);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 2);
+    EXPECT_EQ(mods[0].name, "Optifine");
+    EXPECT_EQ(mods[1].name, "BetterTools");
+}
+
+// END OF addMod TESTS
+
+// START OF removeMod TESTS
+
+TEST_F(ProfileTest, removeModRemovesFromProfile) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+
+    profile.addMod(mod);
+    profile.removeMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 0);
+}
+
+TEST_F(ProfileTest, removeModNoMod) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"NA", "1.0", {}};
+
+    profile.removeMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 0);
+}
+
+TEST_F(ProfileTest, removeModRemovesOneFromMultiple) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+    Mod mod2{"BetterTools", "2.0", {"Forge"}};
+
+    profile.addMod(mod);
+    profile.addMod(mod2);
+    profile.removeMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 1);
+    EXPECT_EQ(mods[0].name, "BetterTools");
+}
+
+// END OF removeMod TESTS
+
+// START OF getGameName TEST
+
+TEST_F(ProfileTest, getGameNameWorks) {
+    Game game{"Skyrim", "1.0"};
+    Game game2{"Minecraft", "1.20"};
+    Game game3{"Terraria", "1.4"};
+    
+    Profile profile("ProfileTest", game);
+    Profile profile2("ProfileTest100", game2);
+    Profile profile3("Profile", game3);
+
+    EXPECT_EQ(profile.getGameName(), "Skyrim");
+    EXPECT_EQ(profile2.getGameName(), "Minecraft");
+    EXPECT_EQ(profile3.getGameName(), "Terraria");
+}
+
+// END OF getGameName TEST
