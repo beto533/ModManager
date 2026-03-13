@@ -30,16 +30,13 @@ We will also take the perspective of a gamer who wants to create playlists of mo
 
 ## Class UML Diagram
 <img src="images/UMLclass.png" alt="UML Diagram" width="500" height="auto">
-The AppManager class integrates the ModManager, GameStorage and ProfileManager classes to work together.
 The GameStorage class is in charge of creating a games.json file, which contains all of our registered games. This class is able to read the file and update, remove, and add games. 
 The ModManager class is in charge of creating a mods.json file, which contains all of our registered mods. This class is able to read the file and update, remove, and add mods. 
 The Profile class defines a specific configuration for a game, identified by a unique name. It encapsulates a list of Mod objects associated with this  configuration. This profile's details are  managed through a dedicated JSON file.
 The ProfileManager class does the overall management of multiple profiles. It enables operations such as creating new profiles, listing existing ones, and switching the active profile. Any modifications to mods are routed through the ProfileManager to the currently selected Profile.
 
 SOLID Principles being followed:
-SRP: Follows SRP since each class manages its own domain, games, mods, profiles and AppManager doesn't have any internal logic, just coordinates the three classes together.
-OCP: We can extend our program by adding new manager/functionalities without modyfing AppManager.
-We applied these principles by creating the AppManager class, which integrates our games, mods, and profiles classes together without issues. This is better for our code also because it will allow us to add future functionality without having conflicts with the other classes.
+SRP: Theres levels of abstraction that lets Managers orchrestrate Profile and Mod types. GameStorage also can change and edit the Games Database and return info about games. In terms of FILE IO; Profile Class handles its own unique json file, ProfileManager can add to user Database, and ModManager can add to mod Database.
 
 ## UI Diagram
 <img src="images/Flowchart.drawio.png" alt="ui diagram" width="500" height="auto">
@@ -85,37 +82,13 @@ Our UI diagram is pretty straight forward it loads up the game library. From the
 ---
 
 
- > ## Phase III
- > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
  
- > BEFORE the meeting you should do the following:
- > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
- > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
- >   * A new class diagram incorporating your changes after considering the SOLID principles.
- >   * For each update in your class diagram, you must explain in 3-4 sentences:
- >     * What SOLID principle(s) did you apply?
- >     * How did you apply it? i.e. describe the change.
- >     * How did this change help you write better code?
- > * Perform a new sprint plan like you did in Phase II.
- > * Make sure that your README file (and Project board) are up-to-date reflecting the current status of your project and the most recent class diagram. Previous versions of the README file should still be visible through your commit history.
->  * Each team member should also submit the Peer Evaluation Form on Canvas for phase III. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for phase III, and a description of their contributions. Remember that each team member should submit the form individually.
- 
-> During the meeting with your reader you will discuss: 
- > * How effective your last sprint was (each member should talk about what they did)
- > * Any tasks that did not get completed last sprint, and how you took them into consideration for this sprint
- > * Any bugs you've identified and created issues for during the sprint. Do you plan on fixing them in the next sprint or are they lower priority?
- > * What tasks you are planning for this next sprint.
 
  
- > ## Final deliverable
- > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
- > Before the demo, you should do the following:
- > * Complete the sections below (i.e. Screenshots, Installation/Usage, Testing)
- > * Plan one more sprint (that you will not necessarily complete before the end of the quarter). Your In-progress and In-testing columns should be empty (you are not doing more work currently) but your TODO column should have a full sprint plan in it as you have done before. This should include any known bugs (there should be some) or new features you would like to add. These should appear as issues/cards on your Project board.
+ ## Final deliverable
  > * Make sure your README file and Project board are up-to-date reflecting the current status of your project (e.g. any changes that you have made during the project such as changes to your class diagram). Previous versions should still be visible through your commit history.
->  * Each team member should also submit the Peer Evaluation Form on Canvas for this final phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for the final phase, and a description of their contributions. Remember that each team member should submit the form individually.
- 
- ## Screenshots
+
+## Screenshots
 
 <img src="images/liveoutput.gif" alt="Output of JSON Files" width="800" height="auto">
 <img src="images/json_files_output.png" alt="Output of JSON Files" width="300" height="auto">
