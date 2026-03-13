@@ -28,6 +28,9 @@ ProfileManager::ProfileManager(string userDb) : userDB(userDb) {
 
 ProfileManager::~ProfileManager() {
     // TODO:
+    for (Profile* profile : profileList) {
+        delete profile;
+    }
 }
 
 Profile* ProfileManager::createProfile(string name, Game game) {
