@@ -13,40 +13,42 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
 set(RUNTIME_DATA_DIR "${CMAKE_BINARY_DIR}/data")
+set(RUNTIME_PROFILES_DIR "${CMAKE_BINARY_DIR}/data/profiles")
 file(MAKE_DIRECTORY ${RUNTIME_DATA_DIR})
+file(MAKE_DIRECTORY ${RUNTIME_PROFILES_DIR})
 
 enable_testing()
 # ------------------------------------------------------------------
 # APP
 # ------------------------------------------------------------------
-add_executable(app.out
-  src/AppTest.cpp
-  src/AppManager.cpp
-  src/GameStorage.cpp
-  src/ModManager.cpp
-  src/ProfileManager.cpp
-)
+# add_executable(app.out
+#   src/AppTest.cpp
+#   src/AppManager.cpp
+#   src/GameStorage.cpp
+#   src/ModManager.cpp
+#   src/ProfileManager.cpp
+# )
 
-target_include_directories(app.out
-  PRIVATE include
-)
+# target_include_directories(app.out
+#   PRIVATE include
+# )
 
-target_compile_definitions(app.out
-  PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}"
-)
+# target_compile_definitions(app.out
+#   PRIVATE DATA_DIR="${RUNTIME_DATA_DIR}"
+# )
 
-target_link_libraries(app.out
-  PRIVATE ftxui::screen
-  PRIVATE ftxui::dom
-  PRIVATE ftxui::component
-  PRIVATE nlohmann_json::nlohmann_json
-  PRIVATE gmock gtest gtest_main
-)
+# target_link_libraries(app.out
+#   PRIVATE ftxui::screen
+#   PRIVATE ftxui::dom
+#   PRIVATE ftxui::component
+#   PRIVATE nlohmann_json::nlohmann_json
+#   PRIVATE gmock gtest gtest_main
+# )
 
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
-    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-    target_link_libraries(app.out PRIVATE stdc++fs)
-endif()
+# if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+#     CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+#     target_link_libraries(app.out PRIVATE stdc++fs)
+# endif()
 
 # ------------------------------------------------------------------
 # PROFILE TESTS
@@ -75,7 +77,6 @@ endif()
 # Menu
 add_executable(menu.out
   src/Menu.cpp
-  src/AppManager.cpp
   src/ModManager.cpp
   src/ProfileManager.cpp
   src/GameStorage.cpp
