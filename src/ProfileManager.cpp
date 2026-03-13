@@ -135,7 +135,6 @@ Profile::Profile(string name, Game game) : profileName(name), gameName(game.name
 }
 
 Profile::~Profile() {
-    filesystem::remove(jsonName);
 }
 
 Profile::Profile(const Profile& other) {
