@@ -1,5 +1,6 @@
 #include "gtest/gtest.h"
 #include "Profile.h"
+#include "ProfileManager.h"
 #include <filesystem>
 
 using namespace std;
@@ -154,3 +155,102 @@ TEST_F(ProfileTest, getGameNameWorks) {
 }
 
 // END OF getGameName TEST
+
+/*
+
+    START OF PROFILEMANAGER TESTS
+
+*/
+
+class ProfileManagerTest : public ::testing::Test {
+    protected:
+        string testDB = "test_userDB.json";
+        string profilesDirectory = "data/profiles";
+
+        void SetUp() override {
+            filesystem::create_directories(profilesDirectory);
+
+            ofstream file(testDB);
+            file << R"({
+                "games": {}
+            })";
+            file.close();
+        }
+
+        void TearDown() override {
+            filesystem::remove(testDB);
+            filesystem::remove_all("data");
+        }
+};
+
+// START OF createProfile TESTS
+
+TEST_F(ProfileManagerTest, CreateProfileAddsProfile) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    Profile* p = manager.createProfile("ProfileTest", game);
+
+    vector<Profile*> profiles = manager.listProfiles();
+
+    EXPECT_EQ(profiles.size(), 1);
+    EXPECT_EQ(profiles[0]->getName(), "ProfileTest");
+}
+
+TEST_F(ProfileManagerTest, CreateProfileAddsMultipleProfiles) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    Profile* p = manager.createProfile("ProfileTest", game);
+    Profile* p2 = manager.createProfile("TestProfile", game);
+
+    vector<Profile*> profiles = manager.listProfiles();
+
+    EXPECT_EQ(profiles.size(), 2);
+    EXPECT_EQ(profiles[0]->getName(), "ProfileTest");
+    EXPECT_EQ(profiles[1]->getName(), "TestProfile");
+}
+
+// END OF createProfile TESTS
+
+// START OF listProfilesByGameName TESTS
+
+TEST_F(ProfileManagerTest, ListProfilesByGameName) {
+    ProfileManager manager(testDB);
+
+    Game minecraft{"Minecraft", ""};
+    Game skyrim{"Skyrim", ""};
+
+    manager.createProfile("MCProfile", minecraft);
+    manager.createProfile("SkyrimProfile", skyrim);
+
+    vector<Profile*> minecraftProfiles = manager.listProfilesByGameName("Minecraft");
+
+    EXPECT_EQ(minecraftProfiles.size(), 1);
+    EXPECT_EQ(minecraftProfiles[0]->getName(), "MCProfile");
+}
+
+TEST_F(ProfileManagerTest, ListProfilesByGameNameMultipleProfiles) {
+    ProfileManager manager(testDB);
+
+    Game minecraft{"Minecraft", ""};
+    Game skyrim{"Skyrim", ""};
+
+    manager.createProfile("MCProfile", minecraft);
+    manager.createProfile("MCProfile#2", minecraft);
+    manager.createProfile("SkyrimProfile", skyrim);
+
+    vector<Profile*> minecraftProfiles = manager.listProfilesByGameName("Minecraft");
+
+    EXPECT_EQ(minecraftProfiles.size(), 2);
+    EXPECT_EQ(minecraftProfiles[0]->getName(), "MCProfile");
+    EXPECT_EQ(minecraftProfiles[1]->getName(), "MCProfile#2");
+}
+
+// END OF listProfilesByGameName TESTS
+
+// START OF switchProfile TESTS
+
+
+
+// END OF switchProfile TESTS
