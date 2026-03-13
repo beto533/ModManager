@@ -251,6 +251,93 @@ TEST_F(ProfileManagerTest, ListProfilesByGameNameMultipleProfiles) {
 
 // START OF switchProfile TESTS
 
+TEST_F(ProfileManagerTest, SwitchProfileChangesCurrentProfile) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
 
+    Profile* p1 = manager.createProfile("Profile1", game);
+    Profile* p2 = manager.createProfile("Profile2", game);
+
+    manager.switchProfile(p2);
+
+    manager.addMod({"Optifine","1.0",{"Forge"}});
+
+    EXPECT_EQ(p2->getMods().size(), 1);
+}
+
+TEST_F(ProfileManagerTest, SwitchProfileMultipleMods) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    Profile* p1 = manager.createProfile("Profile1", game);
+    Profile* p2 = manager.createProfile("Profile2", game);
+
+    manager.switchProfile(p2);
+
+    manager.addMod({"Optifine","1.0",{"Forge"}});
+    manager.addMod({"BetterTools","2.0",{"Forge"}});
+
+    EXPECT_EQ(p2->getMods().size(), 2);
+}
+
+TEST_F(ProfileManagerTest, SwitchProfileNoMods) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    Profile* p1 = manager.createProfile("Profile1", game);
+    Profile* p2 = manager.createProfile("Profile2", game);
+
+    manager.switchProfile(p2);
+
+    EXPECT_EQ(p2->getMods().size(), 0);
+}
 
 // END OF switchProfile TESTS
+
+// START OF deleteProfile TESTS
+
+TEST_F(ProfileManagerTest, DeleteProfileRemovesFromList) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    manager.createProfile("Profile1", game);
+    manager.deleteProfile();
+
+    vector<Profile*> profiles = manager.listProfiles();
+
+    EXPECT_EQ(profiles.size(), 0);
+}
+
+TEST_F(ProfileManagerTest, DeleteProfileRemovesMultiple) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    manager.createProfile("Profile1", game);
+    manager.createProfile("Profile2", game);
+    manager.createProfile("Profile3", game);
+    manager.createProfile("Profile4", game);
+    manager.deleteProfile();
+
+    vector<Profile*> profiles = manager.listProfiles();
+
+    EXPECT_EQ(profiles.size(), 3);
+}
+
+TEST_F(ProfileManagerTest, DeleteProfileCurrentProfileOnly) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    Profile* p1 = manager.createProfile("Profile1", game);
+    Profile* p2 = manager.createProfile("Profile2", game);
+    Profile* p3 = manager.createProfile("Profile3", game);
+
+    manager.switchProfile(p2);
+    manager.deleteProfile();
+
+    vector<Profile*> profiles = manager.listProfiles();
+
+    EXPECT_EQ(profiles.size(), 2);
+    EXPECT_EQ(profiles[1]->getName(), "Profile3");
+}
+
+// END OF deleteProfile TESTS
