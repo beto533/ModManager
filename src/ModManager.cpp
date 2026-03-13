@@ -45,22 +45,9 @@ void ModManager::saveGlobalDB(const json& globalDB) {
 vector<Mod> ModManager::listMods() {
     json globalDB = getGlobalDB();
 
-    // cout << this->game << " Mods List:" << endl;
-    // cout << "-----------------" << endl;
     vector<Mod> modsList;
     for (const auto& mod : globalDB[this->game]) {
-        // cout << "Name: " << mod["name"] << endl;
-        // cout << "Version: " << mod["version"] << endl;
-        // cout << "Dependencies: ";
-
-        // for (const auto& dependencies : mod["dependencies"]) {
-        //     cout << dependencies << " ";
-        // }
-
-        // cout << endl << "-----------------" << endl;
-
         modsList.push_back(mod);
-
     }
 
     return modsList;
