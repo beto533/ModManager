@@ -27,124 +27,151 @@ Component Window(string title, Component component)
     });
 }
 
+
+GameStorage gameStorage("data/gamesDB.json");
+    ModManager modManager("data/modsDB.json");
+    ProfileManager profileManager("data/userDB.json");
+
+
+struct ModState {
+    int mod_index;
+    bool active;
+};
+
+struct ProfileState {
+    string name;
+    Profile* profile;
+    vector<ModState> modStates;
+    vector<Component> modButtons;
+};
+
+struct GameState {
+    vector <Mod> modsList;
+    vector <ProfileState> profileStateList;
+    vector <string> profileNameList;
+
+    int currentProfileIndex = 0;
+
+};
+
+vector<GameState> global_game_state = {};
+vector<string> global_game_names = {};
+
+void init_games() {
+    vector<Game> gameStorageGames = gameStorage.getGames();
+    for (int i = 0; i < gameStorageGames.size(); i++) {
+        // SET GAME
+        Game g = gameStorageGames.at(i);
+        modManager.changeGame(g.name);
+
+        global_game_names.push_back(g.name);
+
+        // SET GAME STATE
+        GameState newGameState;
+        newGameState.modsList = modManager.listMods();
+
+        cout << "MODS: " << newGameState.modsList.size() << endl;
+
+        // POPULATE PROFILE DATA
+        for (Profile* p : profileManager.listProfilesByGameName(g.name)) {
+            cout << "FOUND PROFILE: " << p->getName() << endl;
+            // SET PROFILE STATE
+            ProfileState newProfileState; 
+            newProfileState.name = p->getName();
+            newProfileState.profile = p;
+
+            // ADD MODS TO LIST OF MODS IN PROFILE FROM GAME
+            vector<Mod> activeMods = p->getMods();
+
+            for (int mod_idx = 0; mod_idx < newGameState.modsList.size(); mod_idx++) {
+                const auto& gameMod = newGameState.modsList[mod_idx];
+                ModState newModState;
+                newModState.mod_index = mod_idx;
+
+                bool isActive = false;
+                for (const auto& activeMod : activeMods) {
+                    if (gameMod.name == activeMod.name) {
+                        isActive = true;
+                        break;
+                    }
+                }
+                newModState.active = isActive;
+
+                newProfileState.modStates.push_back(newModState);
+            }
+
+            // ADD PROFILE TO LIST OF PROFILES
+            newGameState.profileNameList.push_back(p->getName());
+            newGameState.profileStateList.push_back(newProfileState);
+        }
+        cout << newGameState.profileNameList.size() << endl;
+        global_game_state.push_back(newGameState);
+
+
+
+    }
+}
+
 int main()
 {
-    // fields are empty because they don't do anything
-    // AppManager App("data/games.json", "");
-    GameStorage gameStorage("data/gamesDB.json");
-    ProfileManager profileManager;
-    /*
-        Menu Selected
-            0. Current Game
-            1. Current Profile
-    */
-    int game_selected_index = 0;
-    int profile_selected_index = 0;
-    vector<string> games_menu_list;
-
-    // Populate Games, Profiles, Mods
-
-    
-    vector<vector<string>> PROFILE_NAMES = {};
-    vector<vector<string>> MOD_NAMES = {}
-    
-    for (int i = 0; i < gameStorage.getGames().size(); i++)
-    {
-        Game g = gameStorage.getGames().at(i);
-        games_menu_list.push_back(g.name);
-
-        vector<string> newEmptyProfileList = {} ;
-        profileManager.createProfile("default", g);
-        PROFILE_NAMES.push_back(newEmptyProfileList);
-
-        for (Profile* p : profileManager.listProfilesByGameName(g.name)) {
-            PROFILE_NAMES[i].push_back(p->getName());
-        }
-    }
-    
-    int selected_game = 0;
-    vector<Component> profile_menus;
-    for (int i = 0; i < PROFILE_NAMES.size(); i++) {
-        profile_menus.push_back(Radiobox({
-            .entries = &PROFILE_NAMES[i],
-            .selected = &profile_selected_index,
-        }));
-    }
-    auto profile_menu_container = Container::Tab(profile_menus, &game_selected_index);
-
-    auto info = Renderer([&] {
-        return window(
-            text("Current Profile"), 
-            hbox({
-                vbox({
-                    text("   Game: " + ( gameStorage.getGames().at(game_selected_index).name )),
-                    text("Profile: " + ( PROFILE_NAMES[game_selected_index][profile_selected_index] ) ),
-                }),
-            })
-        ) | flex; }
-    );
-
-    bool bool1 = false;
-    bool bool2 = false;
-    bool bool3 = false;
-    bool bool4 = false;
-
-    auto modslist = Container::Vertical({
-        // text("Hello"),
-        Checkbox("- Mod 1", &bool1), 
-        Checkbox("- Mod 2", &bool2), 
-        Checkbox("- Mod 3", &bool3), 
-        Checkbox("- Mod 4", &bool4), 
-    });
     auto screen = ScreenInteractive::TerminalOutput();
 
-    string newProfileName = "";
-    auto global = Container::Horizontal({
-        Container::Vertical({
-            Window(
-                "Games", 
+    init_games();
 
-                Radiobox({
-                    .entries = &games_menu_list,
-                    .selected = &game_selected_index,
+    for (GameState& game_state : global_game_state) {
+        for (ProfileState& profile_state : game_state.profileStateList) {
+            for (ModState& mod_state : profile_state.modStates) {
+                const Mod& mod = game_state.modsList[mod_state.mod_index];
+                profile_state.modButtons.push_back(Checkbox({
+                    .label = &mod.name,
+                    .checked = &mod_state.active,
                     .on_change = [&] {
-                        profile_selected_index = 0;
-                        screen.PostEvent(Event::Custom);
-                    }
-                })
-
-            ),
-            info,
-
-            Window(
-                "Create Profile", 
-                Container::Vertical({
-                    Input(&newProfileName, "new profile..."),
-                    Button("+", [&] {
-                        if (!newProfileName.empty()) {
-                            Profile* newProfile = profileManager.createProfile(newProfileName,gameStorage.getGames().at(game_selected_index));
-
-                            PROFILE_NAMES[game_selected_index].push_back(newProfile->getName());
-
-                            newProfileName = "";
+                        if (mod_state.active) {
+                            profile_state.profile->addMod(mod);
+                        } else {
+                            profile_state.profile->removeMod(mod);
                         }
-                    })
-                })
-            ),
-        }),
+                    },
+                }));
+            }
+        }
+    }
 
-        profile_menu_container | border | flex,
-        Window("Mods List", modslist), 
+    int CURRENT_GAME_INDEX = 0;
+
+    auto menu_of_games = Radiobox({
+        .entries = &global_game_names,
+        .selected = &CURRENT_GAME_INDEX,
+        // .on_change = [&] {
+        // }
+    });
+
+    vector<Component> profile_menus;
+    for (int i = 0; i < global_game_state.size(); i++) {
+        profile_menus.push_back(Radiobox({
+            .entries = &global_game_state[i].profileNameList,
+            .selected = &global_game_state[i].currentProfileIndex,
+        }));
+    }
+
+    auto profile_container = Container::Tab(profile_menus, &CURRENT_GAME_INDEX);
+
+    vector<Component> mods_per_game_container;
+    for (GameState& game_state : global_game_state) {
+        vector<Component> mods_per_profile_container;
+        for (ProfileState& profile_state : game_state.profileStateList) {
+            mods_per_profile_container.push_back(Container::Vertical(profile_state.modButtons));
+        }
+        mods_per_game_container.push_back(Container::Tab(mods_per_profile_container, &game_state.currentProfileIndex));
+    }
+    auto mod_container = Container::Tab(mods_per_game_container, &CURRENT_GAME_INDEX);
+
+    auto global = Container::Horizontal({
+        Window("Games", menu_of_games),
+        Window("Profiles", profile_container),
+        Window("Mods", mod_container)
     });
 
     screen.Loop(global);
-    // Loop loop(&screen, global);
-    // while(!loop.HasQuitted()) {
-    //     // Request a new frame to be drawn.
-    //     screen.RequestAnimationFrame();
-
-    //     // Execute events, and draw the next frame.
-    //     loop.RunOnce();
-    // }
     return EXIT_SUCCESS;
 }
