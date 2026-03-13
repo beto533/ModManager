@@ -117,10 +117,10 @@ Our UI diagram is pretty straight forward it loads up the game library. From the
  
  ## Screenshots
 
+<img src="images/liveoutput.gif" alt="Output of JSON Files" width="800" height="auto">
 <img src="images/json_files_output.png" alt="Output of JSON Files" width="300" height="auto">
 <img src="images/MinecraftNewProfilejson.png" alt="Output of JSON Files" width="300" height="auto">
 <img src="images/userDBjson.png" alt="Output of JSON Files" width="300" height="auto">
-<img src="images/liveoutput.gif" alt="Output of JSON Files" width="300" height="auto">
  
 ## Installation/Usage
 Run these commands in your CLI in succession.
@@ -133,6 +133,7 @@ make
 build/init_data.out
 build/menu.out
 ```
+
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
  
