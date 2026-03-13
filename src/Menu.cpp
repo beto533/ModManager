@@ -110,22 +110,22 @@ void init_games() {
                 ModState& mod_state = profile_state.modStates[mod_state_idx];
                 const Mod& mod = game_state.modsList[mod_state.mod_index];
 
-                profile_state.modButtons.push_back(Checkbox({
-                    .label = &mod.name,
-                    .checked = &mod_state.active,
-                    .on_change = [game_idx, profile_idx, mod_state_idx] {
-                        GameState& game = global_game_state[game_idx];
-                        ProfileState& profile = game.profileStateList[profile_idx];
-                        ModState& mod_state_ref = profile.modStates[mod_state_idx];
-                        const Mod& mod_ref = game.modsList[mod_state_ref.mod_index];
+                CheckboxOption option;
+                option.label = &mod.name;
+                option.checked = &mod_state.active;
+                option.on_change = [game_idx, profile_idx, mod_state_idx] {
+                    GameState& game = global_game_state[game_idx];
+                    ProfileState& profile = game.profileStateList[profile_idx];
+                    ModState& mod_state_ref = profile.modStates[mod_state_idx];
+                    const Mod& mod_ref = game.modsList[mod_state_ref.mod_index];
 
-                        if (mod_state_ref.active) {
-                            profile.profile->addMod(mod_ref);
-                        } else {
-                            profile.profile->removeMod(mod_ref);
-                        }
-                    },
-                }));
+                    if (mod_state_ref.active) {
+                        profile.profile->addMod(mod_ref);
+                    } else {
+                        profile.profile->removeMod(mod_ref);
+                    }
+                };
+                profile_state.modButtons.push_back(Checkbox(option));
             }
         }
 
@@ -208,22 +208,22 @@ int main()
                             ModState& mod_state = newProfileState.modStates[mod_state_idx];
                             const Mod& mod = gameState.modsList[mod_state.mod_index];
                             
-                            newProfileState.modButtons.push_back(Checkbox({
-                                .label = &mod.name,
-                                .checked = &mod_state.active,
-                                .on_change = [game_idx, profile_idx, mod_state_idx] {
-                                    GameState& game = global_game_state[game_idx];
-                                    ProfileState& profile = game.profileStateList[profile_idx];
-                                    ModState& mod_state_ref = profile.modStates[mod_state_idx];
-                                    const Mod& mod_ref = game.modsList[mod_state_ref.mod_index];
+                            CheckboxOption option;
+                            option.label = &mod.name;
+                            option.checked = &mod_state.active;
+                            option.on_change = [game_idx, profile_idx, mod_state_idx] {
+                                GameState& game = global_game_state[game_idx];
+                                ProfileState& profile = game.profileStateList[profile_idx];
+                                ModState& mod_state_ref = profile.modStates[mod_state_idx];
+                                const Mod& mod_ref = game.modsList[mod_state_ref.mod_index];
 
-                                    if (mod_state_ref.active) {
-                                        profile.profile->addMod(mod_ref);
-                                    } else {
-                                        profile.profile->removeMod(mod_ref);
-                                    }
-                                },
-                            }));
+                                if (mod_state_ref.active) {
+                                    profile.profile->addMod(mod_ref);
+                                } else {
+                                    profile.profile->removeMod(mod_ref);
+                                }
+                            };
+                            newProfileState.modButtons.push_back(Checkbox(option));
                         }
 
                         // Add the new UI component
