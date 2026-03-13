@@ -17,7 +17,7 @@ class ProfileTest : public ::testing::Test {
         }
 };
 
-// START OF constructor TEST
+// START OF constructor TESTS
 
 TEST_F(ProfileTest, ProfileCreatesFile) {
     Game game{"Minecraft", "1.20"};
@@ -28,7 +28,23 @@ TEST_F(ProfileTest, ProfileCreatesFile) {
     EXPECT_TRUE(filesystem::exists(expectedFile));
 }
 
-// END OF constructor TEST
+// TEST_F(ProfileTest, ProfileUsesExistingFile) {
+//     Game game{"Minecraft", "1.20"};
+
+//     {
+//         Profile profile("TestProfile", game);
+//         Mod mod{"Optifine", "1.0", {"Forge"}};
+//         profile.addMod(mod);
+//     }
+    
+//     Profile profile("TestProfile", game);
+//     vector<Mod> mods = profile.getMods();
+
+//     EXPECT_EQ(mods.size(), 1);
+//     EXPECT_EQ(mods[0].name, "Optifine");
+// }
+
+// END OF constructor TESTS
 
 // START OF getName TEST
 
@@ -47,3 +63,34 @@ TEST_F(ProfileTest, getNameWorks) {
 }
 
 // END OF getGame TEST
+
+// START OF addMod TESTS
+
+TEST_F(ProfileTest, addModToProfile) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+
+    profile.addMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 1);
+    EXPECT_EQ(mods[0].name, "Optifine");
+}
+
+TEST_F(ProfileTest, addModToProfileMultiple) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+    Mod mod2{"BetterTools", "2.0", {"Forge"}};
+
+    profile.addMod(mod);
+    profile.addMod(mod2);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 2);
+    EXPECT_EQ(mods[0].name, "Optifine");
+    EXPECT_EQ(mods[1].name, "BetterTools");
+}
+
+// END OF addMod TESTS
