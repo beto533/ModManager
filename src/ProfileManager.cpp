@@ -3,7 +3,28 @@
 
 using namespace std;
 
-ProfileManager::ProfileManager() {}
+ProfileManager::ProfileManager(string userDb) : userDB(userDb) {
+    if ((filesystem::exists(userDB))) {
+        ifstream file(userDB);
+
+        json content; 
+        file >> content;
+
+        file.close();
+
+        for (auto& game_entry : content["games"].items()) {
+            string game_name = game_entry.key();
+            Game game = {game_name, ""};
+
+            for (const auto& profile_name : game_entry.value()["profiles"]) {
+                Profile* new_profile = new Profile(profile_name, game);
+                profileList.push_back(new_profile);
+            }
+        }
+    } else {
+        assert("MAKE YOUR USER DB");
+    }
+}
 
 ProfileManager::~ProfileManager() {
     // TODO:
@@ -13,7 +34,7 @@ Profile* ProfileManager::createProfile(string name, Game game) {
     Profile *newProfile = new Profile(name, game);
     profileList.push_back(newProfile);
     currentProfile = newProfile;
-
+    updateDatabase();
     return newProfile;
 }
 
@@ -52,6 +73,7 @@ void ProfileManager::deleteProfile() {
 
     delete currentProfile; 
     currentProfile = nullptr;
+    updateDatabase();
 }
 
 
@@ -65,12 +87,23 @@ void ProfileManager::removeMod(Mod mod) {
    currentProfile->removeMod(mod);
 }
 
+void ProfileManager::updateDatabase() {
+    json new_db;
+    for (Profile* p : profileList) {
+        new_db["games"][p->getGameName()]["profiles"].push_back(p->getName());
+    }
+
+    ofstream file(userDB);
+    file << new_db.dump(4);
+    file.close();
+}
+
 /*
     PROFILE 
 */
 
 Profile::Profile(string name, Game game) : profileName(name), gameName(game.name) {
-    jsonName = "data/" + gameName + "::" + name + ".json"; 
+    jsonName = "data/profiles/" + gameName + "::" + name + ".json"; 
 
     if (!(filesystem::exists(jsonName))) {
         ofstream file(jsonName);
