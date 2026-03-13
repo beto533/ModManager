@@ -3,7 +3,7 @@
 
 using namespace std;
 
-ProfileManager::ProfileManager(string userDb) : userDB(userDb) {
+ProfileManager::ProfileManager(string userDb) : userDB(userDb), currentProfile(nullptr) {
     if ((filesystem::exists(userDB))) {
         ifstream file(userDB);
 
