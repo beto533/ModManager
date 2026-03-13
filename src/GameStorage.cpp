@@ -75,18 +75,6 @@ const vector<Game>& GameStorage::getGames() const {
     return games_;
 }
 
-void GameStorage::printGames() const {
-    if (games_.empty()) {
-        cout << "No games registered." << endl;
-        return;
-    }
-
-    cout << "Registered games:" << endl;
-    for (const auto& game : games_) {
-        cout << "- " << game.name << " (v" << game.version << ")" << endl;
-    }
-}
-
 const Game& GameStorage::getGame(const string& name) const {
     for (const auto& game: games_) {
         if (toLower(game.name) == toLower(name)) {
@@ -104,67 +92,3 @@ bool GameStorage::gameExists(const string& name) const {
     }
     return false;
 }
-
-/*
-int main() {
-    GameStorage storage("data/games.json");
-
-    storage.printGames();
-
-    try {
-        //registering new random games
-        storage.registerGame({"Skyrim", "1.0.0"});
-        storage.registerGame({"Minecraft", "1.20.1"});
-    } catch (const exception& e) {
-        cout << "Note: " << e.what() << endl;
-    }
-
-    storage.printGames();
-
-    try {
-        storage.registerGame({"Skyrim", "1.0.0"});
-    } catch (const exception& e) {
-        cout << "Duplicate test: " << e.what() << endl;
-    }
-
-    try {
-        storage.removeGame("Skyrim");
-        cout << "Skyrim removed successfully." << endl;
-    } catch (const exception& e) {
-        cout << e.what() << endl;
-    }
-
-    storage.printGames();
-
-    try {
-        storage.removeGame("Skyrim");
-        cout << "Skyrim removed successfully." << endl;
-    } catch (const exception& e) {
-        cout << e.what() << endl;
-    }
-
-    try {
-        storage.registerGame({"Skyrim", "1.0.0"});
-    } catch (const exception& e) {
-        cout << "Duplicate test: " << e.what() << endl;
-    }
-
-    storage.printGames();
-
-    try {
-        const Game& game = storage.getGame("Skyrim");
-        std::cout << "Found game: " << game.name << " version " << game.version << std::endl;
-    } catch (const std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-
-    try {
-        const Game& game = storage.getGame("Fail");
-        std::cout << game.name << std::endl;
-    } catch (const std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-
-    return 0;
-}
-*/

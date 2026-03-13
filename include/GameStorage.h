@@ -18,8 +18,6 @@ class GameStorage {
 		void removeGame(const string& gameName); // remove a game
 
 		const vector<Game>& getGames() const; //return vector with games
-		void printGames() const; //print game list with game version
-
 		const Game& getGame(const string& name) const; //find a game
 		bool gameExists(const string& name) const; //checks if a game exists
 
