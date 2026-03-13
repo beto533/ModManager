@@ -3,20 +3,57 @@
 
 using namespace std;
 
-ProfileManager::ProfileManager() {}
+ProfileManager::ProfileManager(string userDb) : userDB(userDb) {
+    if ((filesystem::exists(userDB))) {
+        ifstream file(userDB);
+
+        json content; 
+        file >> content;
+
+        file.close();
+
+        for (auto& game_entry : content["games"].items()) {
+            string game_name = game_entry.key();
+            Game game = {game_name, ""};
+
+            for (const auto& profile_name : game_entry.value()["profiles"]) {
+                Profile* new_profile = new Profile(profile_name, game);
+                profileList.push_back(new_profile);
+            }
+        }
+    } else {
+        assert("MAKE YOUR USER DB");
+    }
+}
 
 ProfileManager::~ProfileManager() {
     // TODO:
 }
 
-void ProfileManager::createProfile(string name, Game game) {
+Profile* ProfileManager::createProfile(string name, Game game) {
     Profile *newProfile = new Profile(name, game);
     profileList.push_back(newProfile);
     currentProfile = newProfile;
+    updateDatabase();
+    return newProfile;
 }
 
 vector<Profile*> ProfileManager::listProfiles() {
     return profileList;
+}
+
+vector<Profile*> ProfileManager::listProfilesByGameName(string gameName) {
+    vector<Profile*> listByGame;
+
+    for (Profile* p : profileList) {
+        if (p->getGameName() == gameName) {
+            listByGame.push_back(p);
+        }
+    }
+
+    assert(!listByGame.empty() && "Game doesn't exist in profiles when trying to list profiles by game name");
+
+    return listByGame;
 }
 
 void ProfileManager::switchProfile(Profile *other) {
@@ -36,6 +73,7 @@ void ProfileManager::deleteProfile() {
 
     delete currentProfile; 
     currentProfile = nullptr;
+    updateDatabase();
 }
 
 
@@ -49,12 +87,23 @@ void ProfileManager::removeMod(Mod mod) {
    currentProfile->removeMod(mod);
 }
 
+void ProfileManager::updateDatabase() {
+    json new_db;
+    for (Profile* p : profileList) {
+        new_db["games"][p->getGameName()]["profiles"].push_back(p->getName());
+    }
+
+    ofstream file(userDB);
+    file << new_db.dump(4);
+    file.close();
+}
+
 /*
     PROFILE 
 */
 
-Profile::Profile(string name, Game game) : profileName(name) {
-    jsonName = "data/mods_" + name + ".json"; 
+Profile::Profile(string name, Game game) : profileName(name), gameName(game.name) {
+    jsonName = "data/profiles/" + gameName + "::" + name + ".json"; 
 
     if (!(filesystem::exists(jsonName))) {
         ofstream file(jsonName);
@@ -65,6 +114,20 @@ Profile::Profile(string name, Game game) : profileName(name) {
         start["game"] = game.name;
         file << start.dump(4);
         file.close();
+    } else {
+        ifstream file(jsonName);
+        assert(file.is_open() && "File failed to open when constructing profile.");
+        json data;
+        file >> data;
+        file.close();
+
+        if (data.contains("list")) {
+            for (auto& mod_json : data["list"].items()) {
+                Mod mod;
+                from_json(mod_json.value(), mod);
+                modsList.push_back(mod);
+            }
+        }
     }
 }
 
@@ -138,11 +201,17 @@ void Profile::removeMod(Mod mod) {
     ofile << currentList.dump(4);
     ofile.close();
     
-    for (int i = 0; i < modsList.size(); i++ ) {
-        if (mod.name == modsList.at(i).name) {
-            modsList.erase(modsList.begin() + i);
-        }
-    }
+    modsList.erase(std::remove_if(modsList.begin(), modsList.end(), [&](const Mod& m) {
+        return m.name == mod.name;
+    }), modsList.end());
+}
+
+string Profile::getGameName() {
+    return gameName;
+}
+
+vector<Mod> Profile::getMods() {
+    return modsList;
 }
 
 // int main() {
