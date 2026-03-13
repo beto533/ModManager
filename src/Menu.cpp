@@ -29,8 +29,8 @@ Component Window(string title, Component component)
 
 
 GameStorage gameStorage("data/gamesDB.json");
-    ModManager modManager("data/modsDB.json");
-    ProfileManager profileManager("data/userDB.json");
+ModManager modManager("data/modsDB.json");
+ProfileManager profileManager("data/userDB.json");
 
 
 struct ModState {
@@ -50,7 +50,6 @@ struct GameState {
     vector <ProfileState> profileStateList;
     vector <string> profileNameList;
     int currentProfileIndex = 0;
-    // This will hold the Container::Tab for this game's profiles' mods
     Component mods_for_profiles_container;
 };
 
