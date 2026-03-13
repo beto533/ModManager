@@ -117,5 +117,23 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
     target_link_libraries(mod_test.out PRIVATE stdc++fs)
 endif()
 # ------------------------------------------------------------------
+# INIT DATA 
+# ------------------------------------------------------------------
+add_executable(init_data.out
+  src/InitalizeData.cpp
+)
+target_link_libraries(init_data.out
+  PRIVATE nlohmann_json::nlohmann_json
+)
+target_include_directories(init_data.out
+  PRIVATE include
+)
+
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(init_data.out PRIVATE stdc++fs)
+endif()
+
+# ------------------------------------------------------------------
 # ------------------------------------------------------------------
 # ------------------------------------------------------------------
