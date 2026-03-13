@@ -85,8 +85,6 @@ Our UI diagram is pretty straight forward it loads up the game library. From the
  
 
  
- ## Final deliverable
- > * Make sure your README file and Project board are up-to-date reflecting the current status of your project (e.g. any changes that you have made during the project such as changes to your class diagram). Previous versions should still be visible through your commit history.
 
 ## Screenshots
 
