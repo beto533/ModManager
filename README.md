@@ -116,9 +116,23 @@ Our UI diagram is pretty straight forward it loads up the game library. From the
 >  * Each team member should also submit the Peer Evaluation Form on Canvas for this final phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for the final phase, and a description of their contributions. Remember that each team member should submit the form individually.
  
  ## Screenshots
- > Screenshots of the input/output after running your application
- ## Installation/Usage
- > Instructions on installing and running your application
+
+<img src="images/json_files_output.png" alt="Output of JSON Files" width="300" height="auto">
+<img src="images/MinecraftNewProfilejson.png" alt="Output of JSON Files" width="300" height="auto">
+<img src="images/userDBjson.png" alt="Output of JSON Files" width="300" height="auto">
+<img src="images/liveoutput.gif" alt="Output of JSON Files" width="300" height="auto">
+ 
+## Installation/Usage
+Run these commands in your CLI in succession.
+
+```sh
+git clone --recursive https://github.com/cs100/final-project-arobl080-kross036-gling003-yestr011.git
+cd final-project-arobl080-kross036-gling003-yestr011
+cmake .
+make
+build/init_data.out
+build/menu.out
+```
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
  
