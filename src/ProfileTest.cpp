@@ -1,37 +1,49 @@
-#include "ProfileManager.h"
+#include "gtest/gtest.h"
 #include "Profile.h"
-#include <gtest/gtest.h>
+#include <filesystem>
 
-int main() {
-    // int p;
+using namespace std;
 
-    // Game Minecraft;
-    // Minecraft.name = "Minecraft";
-    // Minecraft.version = "1.00";
+class ProfileTest : public ::testing::Test {
+    protected:
+        string testDir = "data/profiles/";
 
-    // ProfileManager PM;
+        void SetUp() override {
+            filesystem::create_directories(testDir);
+        }
 
-    // PM.createProfile("Minecraft Cool Mods", Minecraft);
-    // PM.createProfile("Minecraft Cooler Mods", Minecraft); 
-    // PM.createProfile("Minecraft Bestest Mods", Minecraft); 
-    
-    // vector<Profile*> list = PM.listProfiles(); 
-    // for (Profile* profile : list) {
-    //     cout << ": " << profile->getName() << endl;
-    // } 
+        void TearDown() override {
+            filesystem::remove_all("data");
+        }
+};
 
-    // PM.switchProfile(list.at(0));
-    // PM.deleteProfile();
-    
-    // vector<Profile*> list2 = PM.listProfiles(); 
-    // for (Profile* profile : list2) {
-    //     cout << ":: " << profile->getName() << endl;
-    // } 
+// START OF constructor TEST
 
-    // Mod m1;
-    // m1.name = "Fire and Movement";
+TEST_F(ProfileTest, ProfileCreatesFile) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("TestProfile", game);
 
+    string expectedFile = "data/profiles/Minecraft::TestProfile.json";
 
-
-    return 0;
+    EXPECT_TRUE(filesystem::exists(expectedFile));
 }
+
+// END OF constructor TEST
+
+// START OF getName TEST
+
+TEST_F(ProfileTest, getNameWorks) {
+    Game game{"Skyrim", "1.0"};
+    
+    Profile profile("ProfileTest", game);
+    Profile profile2("ProfileTest100", game);
+    Profile profile3("Profile", game);
+    Profile profile4("proFile", game);
+
+    EXPECT_EQ(profile.getName(), "ProfileTest");
+    EXPECT_EQ(profile2.getName(), "ProfileTest100");
+    EXPECT_EQ(profile3.getName(), "Profile");
+    EXPECT_EQ(profile4.getName(), "proFile");
+}
+
+// END OF getGame TEST
