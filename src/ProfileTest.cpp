@@ -340,4 +340,41 @@ TEST_F(ProfileManagerTest, DeleteProfileCurrentProfileOnly) {
     EXPECT_EQ(profiles[1]->getName(), "Profile3");
 }
 
+TEST_F(ProfileManagerTest, DeleteProfileNoProfile) {
+    ProfileManager manager(testDB);
+    manager.deleteProfile();
+
+    EXPECT_TRUE(manager.listProfiles().empty());
+}
+
 // END OF deleteProfile TESTS
+
+// START OF add/remove TESTS
+
+TEST_F(ProfileManagerTest, AddModThroughCurrentProfile) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", "1.20"};
+
+    manager.createProfile("Profile1", game);
+
+    Mod mod{"Optifine","1.0",{"Forge"}};
+    manager.addMod(mod);
+
+    vector<Profile*> profiles = manager.listProfiles();
+
+    EXPECT_EQ(profiles[0]->getMods().size(), 1);
+}
+
+TEST_F(ProfileManagerTest, RemoveModThroughCurrentProfile) {
+    ProfileManager manager(testDB);
+    Game game{"Minecraft", ""};
+
+    manager.createProfile("Profile1", game);
+
+    Mod mod{"Optifine","1.0",{"Forge"}};
+
+    manager.addMod(mod);
+    manager.removeMod(mod);
+
+    EXPECT_EQ(manager.listProfiles()[0]->getMods().size(), 0);
+}
