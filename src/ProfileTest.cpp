@@ -94,3 +94,63 @@ TEST_F(ProfileTest, addModToProfileMultiple) {
 }
 
 // END OF addMod TESTS
+
+// START OF removeMod TESTS
+
+TEST_F(ProfileTest, removeModRemovesFromProfile) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+
+    profile.addMod(mod);
+    profile.removeMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 0);
+}
+
+TEST_F(ProfileTest, removeModNoMod) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"NA", "1.0", {}};
+
+    profile.removeMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 0);
+}
+
+TEST_F(ProfileTest, removeModRemovesOneFromMultiple) {
+    Game game{"Minecraft", "1.20"};
+    Profile profile("ProfileTest", game);
+    Mod mod{"Optifine", "1.0", {"Forge"}};
+    Mod mod2{"BetterTools", "2.0", {"Forge"}};
+
+    profile.addMod(mod);
+    profile.addMod(mod2);
+    profile.removeMod(mod);
+    vector<Mod> mods = profile.getMods();
+
+    EXPECT_EQ(mods.size(), 1);
+    EXPECT_EQ(mods[0].name, "BetterTools");
+}
+
+// END OF removeMod TESTS
+
+// START OF getGameName TEST
+
+TEST_F(ProfileTest, getGameNameWorks) {
+    Game game{"Skyrim", "1.0"};
+    Game game2{"Minecraft", "1.20"};
+    Game game3{"Terraria", "1.4"};
+    
+    Profile profile("ProfileTest", game);
+    Profile profile2("ProfileTest100", game2);
+    Profile profile3("Profile", game3);
+
+    EXPECT_EQ(profile.getGameName(), "Skyrim");
+    EXPECT_EQ(profile2.getGameName(), "Minecraft");
+    EXPECT_EQ(profile3.getGameName(), "Terraria");
+}
+
+// END OF getGameName TEST
